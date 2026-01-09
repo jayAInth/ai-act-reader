@@ -1,0 +1,1462 @@
+{
+  "article_1": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 211
+  },
+  "article_2": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 914
+  },
+  "article_3_para_1_part_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 890
+  },
+  "article_3_para_1_part_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 885
+  },
+  "article_3_para_1_part_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 897
+  },
+  "article_3_para_1_part_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 892
+  },
+  "article_3_para_1_part_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 116
+  },
+  "article_4": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 92
+  },
+  "article_5_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 904
+  },
+  "article_5_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 330
+  },
+  "article_5_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 351
+  },
+  "article_5_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 91
+  },
+  "article_5_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 222
+  },
+  "article_5_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 124
+  },
+  "article_5_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 74
+  },
+  "article_5_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 31
+  },
+  "article_6": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 784
+  },
+  "article_7": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 710
+  },
+  "article_8": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 221
+  },
+  "article_9": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 768
+  },
+  "article_10": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 860
+  },
+  "article_11": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 344
+  },
+  "article_12": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 261
+  },
+  "article_13": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 591
+  },
+  "article_14": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 611
+  },
+  "article_15": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 423
+  },
+  "article_16": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 346
+  },
+  "article_17": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 681
+  },
+  "article_18": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 230
+  },
+  "article_19": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 155
+  },
+  "article_20": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 216
+  },
+  "article_21": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 172
+  },
+  "article_22": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 581
+  },
+  "article_23": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 515
+  },
+  "article_24": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 517
+  },
+  "article_25": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 741
+  },
+  "article_26_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 60
+  },
+  "article_26_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 45
+  },
+  "article_26_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 72
+  },
+  "article_26_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 68
+  },
+  "article_26_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 258
+  },
+  "article_26_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 132
+  },
+  "article_26_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 96
+  },
+  "article_26_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 99
+  },
+  "article_26_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 83
+  },
+  "article_26_para_10": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 526
+  },
+  "article_26_para_11": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 98
+  },
+  "article_26_para_12": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 49
+  },
+  "article_27": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 592
+  },
+  "article_28": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 303
+  },
+  "article_29": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 280
+  },
+  "article_30": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 330
+  },
+  "article_31": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 739
+  },
+  "article_32": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 82
+  },
+  "article_33": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 172
+  },
+  "article_34": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 212
+  },
+  "article_35": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 85
+  },
+  "article_36_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 47
+  },
+  "article_36_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 60
+  },
+  "article_36_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 155
+  },
+  "article_36_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 159
+  },
+  "article_36_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 38
+  },
+  "article_36_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 65
+  },
+  "article_36_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 205
+  },
+  "article_36_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 256
+  },
+  "article_36_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 230
+  },
+  "article_37": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 231
+  },
+  "article_38": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 113
+  },
+  "article_39": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 70
+  },
+  "article_40": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 526
+  },
+  "article_41": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 780
+  },
+  "article_42": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 150
+  },
+  "article_43": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 969
+  },
+  "article_44": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 267
+  },
+  "article_45": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 305
+  },
+  "article_46": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 621
+  },
+  "article_47": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 350
+  },
+  "article_48": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 282
+  },
+  "article_49": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 449
+  },
+  "article_50": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 846
+  },
+  "article_51": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 238
+  },
+  "article_52": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 549
+  },
+  "article_53": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 665
+  },
+  "article_54": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 512
+  },
+  "article_55": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 344
+  },
+  "article_56": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 814
+  },
+  "article_57_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 114
+  },
+  "article_57_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 38
+  },
+  "article_57_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 51
+  },
+  "article_57_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 110
+  },
+  "article_57_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 90
+  },
+  "article_57_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 80
+  },
+  "article_57_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 168
+  },
+  "article_57_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 97
+  },
+  "article_57_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 126
+  },
+  "article_57_para_10": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 94
+  },
+  "article_57_para_11": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 155
+  },
+  "article_57_para_12": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 139
+  },
+  "article_57_para_13": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 40
+  },
+  "article_57_para_14": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 27
+  },
+  "article_57_para_15": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 76
+  },
+  "article_57_para_16": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 162
+  },
+  "article_57_para_17": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 96
+  },
+  "article_58": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 817
+  },
+  "article_59": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 799
+  },
+  "article_60_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 162
+  },
+  "article_60_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 78
+  },
+  "article_60_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 53
+  },
+  "article_60_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 847
+  },
+  "article_60_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 96
+  },
+  "article_60_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 103
+  },
+  "article_60_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 114
+  },
+  "article_60_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 66
+  },
+  "article_60_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 52
+  },
+  "article_61": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 282
+  },
+  "article_62": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 387
+  },
+  "article_63": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 187
+  },
+  "article_64": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 47
+  },
+  "article_65": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 548
+  },
+  "article_66": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 802
+  },
+  "article_67": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 383
+  },
+  "article_68": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 568
+  },
+  "article_69": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 178
+  },
+  "article_70": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 605
+  },
+  "article_71": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 440
+  },
+  "article_72": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 415
+  },
+  "article_73": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 793
+  },
+  "article_74_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 123
+  },
+  "article_74_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 109
+  },
+  "article_74_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 121
+  },
+  "article_74_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 89
+  },
+  "article_74_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 87
+  },
+  "article_74_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 104
+  },
+  "article_74_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 150
+  },
+  "article_74_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 179
+  },
+  "article_74_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 66
+  },
+  "article_74_para_10": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 74
+  },
+  "article_74_para_11": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 129
+  },
+  "article_74_para_12": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 114
+  },
+  "article_74_para_13": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 110
+  },
+  "article_74_para_14": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 43
+  },
+  "article_75": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 350
+  },
+  "article_76": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 365
+  },
+  "article_77": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 313
+  },
+  "article_78": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 661
+  },
+  "article_79": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 998
+  },
+  "article_80": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 516
+  },
+  "article_81": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 372
+  },
+  "article_82": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 347
+  },
+  "article_83": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 226
+  },
+  "article_84": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 96
+  },
+  "article_85": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 104
+  },
+  "article_86": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 190
+  },
+  "article_87": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 45
+  },
+  "article_88": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 134
+  },
+  "article_89": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 177
+  },
+  "article_90": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 210
+  },
+  "article_91": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 310
+  },
+  "article_92": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 426
+  },
+  "article_93": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 185
+  },
+  "article_94": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 62
+  },
+  "article_95": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 410
+  },
+  "article_96": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 305
+  },
+  "article_97": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 571
+  },
+  "article_98": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 67
+  },
+  "article_99_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 124
+  },
+  "article_99_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 63
+  },
+  "article_99_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 71
+  },
+  "article_99_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 193
+  },
+  "article_99_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 76
+  },
+  "article_99_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 53
+  },
+  "article_99_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 349
+  },
+  "article_99_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 36
+  },
+  "article_99_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 67
+  },
+  "article_99_para_10": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 39
+  },
+  "article_99_para_11": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 48
+  },
+  "article_100": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 645
+  },
+  "article_101": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 405
+  },
+  "article_102": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 110
+  },
+  "article_103": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 106
+  },
+  "article_104": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 106
+  },
+  "article_105": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 121
+  },
+  "article_106": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 111
+  },
+  "article_107": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 102
+  },
+  "article_108": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 653
+  },
+  "article_109": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 107
+  },
+  "article_110": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 225
+  },
+  "article_111": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 335
+  },
+  "article_112_para_1": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 89
+  },
+  "article_112_para_2": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 94
+  },
+  "article_112_para_3": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 105
+  },
+  "article_112_para_4": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 138
+  },
+  "article_112_para_5": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 97
+  },
+  "article_112_para_6": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 91
+  },
+  "article_112_para_7": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 82
+  },
+  "article_112_para_8": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 45
+  },
+  "article_112_para_9": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 58
+  },
+  "article_112_para_10": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 62
+  },
+  "article_112_para_11": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 128
+  },
+  "article_112_para_12": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 70
+  },
+  "article_112_para_13": {
+    "file": "articles_en.json",
+    "type": "article_paragraph",
+    "tokens": 107
+  },
+  "article_113": {
+    "file": "articles_en.json",
+    "type": "article_complete",
+    "tokens": 126
+  },
+  "recital_1_to_3": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 584
+  },
+  "recital_4_to_8": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 691
+  },
+  "recital_9": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 562
+  },
+  "recital_10_to_11": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 397
+  },
+  "recital_12_to_14": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 654
+  },
+  "recital_15_to_16": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 443
+  },
+  "recital_17_to_18": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 613
+  },
+  "recital_19": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 455
+  },
+  "recital_20_to_21": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 366
+  },
+  "recital_22_to_23": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 516
+  },
+  "recital_24": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 508
+  },
+  "recital_25_to_26": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 375
+  },
+  "recital_27_to_28": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 644
+  },
+  "recital_29": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 672
+  },
+  "recital_30_to_32": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 516
+  },
+  "recital_33": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 578
+  },
+  "recital_34_to_36": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 687
+  },
+  "recital_37_to_39": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 639
+  },
+  "recital_40_to_42": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 700
+  },
+  "recital_43_to_46": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 671
+  },
+  "recital_47_to_48": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 435
+  },
+  "recital_49_to_52": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 685
+  },
+  "recital_53": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 835
+  },
+  "recital_54_to_55": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 529
+  },
+  "recital_56_to_57": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 468
+  },
+  "recital_58": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 558
+  },
+  "recital_59": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 555
+  },
+  "recital_60": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 466
+  },
+  "recital_61_to_63": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 549
+  },
+  "recital_64": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 473
+  },
+  "recital_65_to_66": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 500
+  },
+  "recital_67": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 490
+  },
+  "recital_68_to_70": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 535
+  },
+  "recital_71_to_72": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 592
+  },
+  "recital_73_to_74": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 600
+  },
+  "recital_75_to_77": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 568
+  },
+  "recital_78_to_80": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 582
+  },
+  "recital_81_to_83": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 470
+  },
+  "recital_84_to_87": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 648
+  },
+  "recital_88_to_91": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 568
+  },
+  "recital_92_to_94": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 540
+  },
+  "recital_95": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 182
+  },
+  "recital_96": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 559
+  },
+  "recital_97_to_100": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 652
+  },
+  "recital_101_to_103": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 543
+  },
+  "recital_104_to_106": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 685
+  },
+  "recital_107_to_109": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 473
+  },
+  "recital_110": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 356
+  },
+  "recital_111": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 570
+  },
+  "recital_112_to_114": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 586
+  },
+  "recital_115_to_117": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 594
+  },
+  "recital_118_to_120": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 510
+  },
+  "recital_121_to_123": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 650
+  },
+  "recital_124_to_128": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 639
+  },
+  "recital_129_to_130": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 274
+  },
+  "recital_131": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 508
+  },
+  "recital_132_to_133": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 611
+  },
+  "recital_134_to_136": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 638
+  },
+  "recital_137_to_138": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 270
+  },
+  "recital_139": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 538
+  },
+  "recital_140": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 294
+  },
+  "recital_141_to_142": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 613
+  },
+  "recital_143_to_144": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 618
+  },
+  "recital_145_to_148": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 619
+  },
+  "recital_149_to_152": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 690
+  },
+  "recital_153_to_156": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 680
+  },
+  "recital_157": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 168
+  },
+  "recital_158": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 611
+  },
+  "recital_159_to_161": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 569
+  },
+  "recital_162_to_164": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 556
+  },
+  "recital_165_to_167": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 567
+  },
+  "recital_168_to_172": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 618
+  },
+  "recital_173_to_175": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 607
+  },
+  "recital_176_to_178": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 417
+  },
+  "recital_179_to_180": {
+    "file": "recitals_en.json",
+    "type": "recital_group",
+    "tokens": 339
+  },
+  "annex_anx_I_part_1": {
+    "file": "annexes_en.json",
+    "type": "annex_section",
+    "tokens": 991
+  },
+  "annex_anx_I_part_2": {
+    "file": "annexes_en.json",
+    "type": "annex_section",
+    "tokens": 904
+  },
+  "annex_anx_II": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 180
+  },
+  "annex_anx_III": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 1401
+  },
+  "annex_anx_IV": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 1111
+  },
+  "annex_anx_V": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 301
+  },
+  "annex_anx_VI": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 143
+  },
+  "annex_anx_VII": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 1482
+  },
+  "annex_anx_VIII": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 868
+  },
+  "annex_anx_IX": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 177
+  },
+  "annex_anx_X_part_1": {
+    "file": "annexes_en.json",
+    "type": "annex_section",
+    "tokens": 965
+  },
+  "annex_anx_X_part_2": {
+    "file": "annexes_en.json",
+    "type": "annex_section",
+    "tokens": 566
+  },
+  "annex_anx_XI": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 600
+  },
+  "annex_anx_XII": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 344
+  },
+  "annex_anx_XIII": {
+    "file": "annexes_en.json",
+    "type": "annex_complete",
+    "tokens": 309
+  }
+}
