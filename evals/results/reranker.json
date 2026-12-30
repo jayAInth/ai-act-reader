@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-30",
+  "split": "dev",
+  "reranker": "BAAI/bge-reranker-v2-m3-int8",
+  "hybrid": {
+    "n": 22,
+    "recall_at_5": 0.955,
+    "mrr": 0.636,
+    "missed": [
+      "q06"
+    ]
+  },
+  "hybrid_reranked": {
+    "n": 22,
+    "recall_at_5": 0.818,
+    "mrr": 0.631,
+    "missed": [
+      "q01",
+      "q04",
+      "q06",
+      "q31"
+    ]
+  }
+}

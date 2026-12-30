@@ -1,460 +1,149 @@
-# EU AI Act Compliance Assistant
-## Self-Correcting Multi-Agent RAG System
+# EU AI Act assistant
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)](https://streamlit.io/)
-[![ChromaDB](https://img.shields.io/badge/VectorDB-Chroma-yellow.svg)](https://www.trychroma.com/)
-[![Groq](https://img.shields.io/badge/LLM-Groq-green.svg)](https://groq.com/)
+Ask about the EU AI Act in English or German and get an answer in which every claim quotes the article, recital or annex it comes from and is checked against it, or a plain "not found".
 
-A production-grade, multi-agent Retrieval-Augmented Generation (RAG) system designed to provide accurate, citation-backed answers about the **Official EU AI Act (Regulation 2024/1689)**.
+![A recorded answer: each claim is followed by the cited passage with the quoted words marked and the result of the check](docs/screenshot.png)
 
----
+**Not legal advice.** This is an unofficial tool. Only the Official Journal of the European Union is authentic.
 
-## Table of Contents
-1. [Project Overview](#-project-overview)
-2. [Key Features](#-key-features)
-3. [System Architecture](#-system-architecture)
-4. [Data Processing Pipeline](#-data-processing-pipeline)
-5. [Multi-Agent Framework](#-multi-agent-framework)
-6. [Tech Stack](#️-tech-stack)
-7. [Project Structure](#-project-structure)
-8. [Installation](#️-installation)
-9. [Usage](#-usage)
-10. [Configuration](#-configuration)
-11. [Legal Disclaimer](#-legal-disclaimer)
+## Which version of the law
 
----
+The Act was changed in July 2026 by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj). Among other things it moved the start of the high-risk rules to 2 December 2027 (Annex III) and 2 August 2028 (Annex I), and added two prohibited practices and six articles. An assistant built on the 2024 text gets these wrong.
 
-## 🚀 Project Overview
+| Part | Text used |
+|---|---|
+| 119 articles, 14 annexes | EUR-Lex consolidated version of 27 July 2026, CELEX `02024R1689-20260727` |
+| 180 recitals | Official Journal of 12 July 2024. Consolidated versions leave recitals out, so these may describe rules that have since changed |
 
-### The Problem: AI Hallucinations in Legal Domains
-Traditional RAG systems suffer from critical weaknesses in high-stakes legal applications:
+Checked on EUR-Lex on 30 December 2026: no later consolidated version. Consolidated texts are a documentation aid and have no legal effect.
 
-| Problem | Description | Risk Level |
-|---------|-------------|------------|
-| **Hallucinations** | LLMs fabricate regulatory requirements that don't exist | 🔴 Critical |
-| **Context Pollution** | Retrieval of loosely related articles distracts generation | 🟠 High |
-| **Citation Drift** | Models cite incorrect articles for valid legal points | 🟠 High |
-| **Synthesis Errors** | Combining information from different contexts inappropriately | 🟡 Medium |
+## Quick start
 
-### The Solution: Self-Correcting Multi-Agent Architecture
-This system addresses these issues through a **4-tier agentic pipeline** that prioritizes **precision over fluency**:
+You need [uv](https://docs.astral.sh/uv/). It fetches Python 3.12 itself if needed.
 
-1. **Strict Relevance Pre-Filtering**: Every retrieved chunk is evaluated by an LLM before answer synthesis
-2. **Citation-Enforced Generation**: The generator is constrained to cite specific Articles, Recitals, or Annexes
-3. **Claim-Level Fact-Checking**: A dedicated verification agent decomposes answers into individual claims and validates each against source documents
-4. **Confidence Scoring**: Each answer receives a quantified confidence score based on source support
-
----
-
-## ✨ Key Features
-
-### Document Coverage
-- **106 Articles**: Full provisions of the EU AI Act
-- **180 Recitals**: Contextual and interpretive guidance
-- **13 Annexes**: Technical classifications and requirements
-- **Bilingual Support**: Complete English (EN) and German (DE) versions
-- **Instant Language Switching**: Toggle between languages with real-time UI localization
-
-### Retrieval Intelligence
-| Preset | Top-K | Use Case |
-|--------|-------|----------|
-| **Quick** | 5 | Fast overviews, simple lookups |
-| **Balanced** | 10 | Production standard, recommended |
-| **Thorough** | 20 | Deep legal analysis, comprehensive review |
-
-### Self-Correction Capabilities
-- **Hallucination Detection**: Claims without source support are flagged and removed
-- **Confidence Thresholds**: Answers below 70% confidence are marked as potentially unreliable
-- **Claim Decomposition**: Complex answers are broken into verifiable atomic statements
-- **Source Traceability**: Every factual statement maps to a specific document chunk
-
-### User Interface
-- **Professional Minimalist Design**: Clean, distraction-free interface
-- **Localized Interface**: Fully translated UI for both English and German users
-- **Real-time Pipeline Visualization**: See each step of the RAG process
-- **Citation Badges**: Automatic extraction and display of legal references
-- **Query History**: Quick access to previous searches
-
----
-
-## 🏗️ System Architecture
-
-### High-Level Pipeline Flow
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           USER QUERY                                        │
-└─────────────────────────────────────┬───────────────────────────────────────┘
-                                      │
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  STAGE 1: RETRIEVAL                                                         │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │  Query → Embedding (MiniLM-L6) → ChromaDB Search → Top-K Candidates  │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│  Collections: articles_{lang}, recitals_{lang}, annexes_{lang} (EN/DE)      │
-└─────────────────────────────────────┬───────────────────────────────────────┘
-                                      │
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  STAGE 2: RELEVANCE FILTERING                                               │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │  LLM Agent scores each chunk 0-10, discards score < 7                │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│  Output: Filtered chunks with relevance justification                       │
-└─────────────────────────────────────┬───────────────────────────────────────┘
-                                      │
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  STAGE 3: ANSWER GENERATION                                                 │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │  Citation-aware synthesis with strict source adherence               │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│  Constraints: [Article X], [Annex Y], [Recital Z] citation format          │
-└─────────────────────────────────────┬───────────────────────────────────────┘
-                                      │
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│  STAGE 4: FACT-CHECKING (Self-Correction)                                   │
-│  ┌──────────────────────────────────────────────────────────────────────┐  │
-│  │  Claim extraction → Source matching → Confidence scoring             │  │
-│  └──────────────────────────────────────────────────────────────────────┘  │
-│  Actions: Verify claims, remove hallucinations, calculate confidence        │
-└─────────────────────────────────────┬───────────────────────────────────────┘
-                                      │
-                                      ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                         VERIFIED ANSWER                                     │
-│  • Final response with only high-confidence claims                          │
-│  • Source citations for provenance                                          │
-│  • Confidence score (0-100%)                                                │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 📊 Data Processing Pipeline
-
-### Stage 1: HTML Parsing (`src/parser.py`)
-The raw EU AI Act HTML is parsed using BeautifulSoup to extract:
-- **Recitals**: Identified by `id="rct_*"` pattern
-- **Articles**: Identified by `id="art_*"` pattern with chapter/section hierarchy
-- **Annexes**: Identified by `id="anx_*"` pattern
-
-Output: Structured JSON with metadata preservation.
-
-### Stage 2: Intelligent Chunking (`src/chunker.py`)
-
-#### Configuration Parameters
-| Parameter | Value | Purpose |
-|-----------|-------|---------|
-| `MAX_ARTICLE_TOKENS` | 1000 | Maximum tokens per chunk |
-| `OVERLAP_TOKENS` | 75 | Context overlap between chunks |
-| `RECITAL_TARGET_MIN` | 300 | Minimum tokens for recital groups |
-| `RECITAL_TARGET_MAX` | 700 | Maximum tokens for recital groups |
-| `TOKEN_ENCODING` | cl100k_base | OpenAI tokenizer for accuracy |
-
-#### Chunking Strategies
-
-**Articles:**
-1. **Complete Preservation**: Articles under 1000 tokens kept intact
-2. **Paragraph-Level Split**: Long articles split by legal paragraph markers `(a)`, `(b)`, `1.`, `2.`
-3. **Forced Split**: Oversized paragraphs split at sentence boundaries with 75-token overlap
-
-**Recitals:**
-- Grouped semantically to reach 300-700 token target
-- Individual recitals preserved when sufficiently long
-- Groups maintain logical coherence
-
-**Annexes:**
-- Technical lists and classifications preserved as complete units
-- Large annexes split by section markers
-
-### Stage 3: Vector Embedding (`src/embeddings.py`)
-
-| Collection | Language | Content |
-|------------|----------|---------|
-| `articles_en` | English | All article chunks |
-| `articles_de` | German | All article chunks |
-| `recitals_en` | English | Recital groups |
-| `recitals_de` | German | Recital groups |
-| `annexes_en` | English | Annex content |
-| `annexes_de` | German | Annex content |
-
-All collections are dynamically selected based on the user's language preference (`pipeline.query(..., language='de')`).
-
-**Embedding Model**: `all-MiniLM-L6-v2`
-- 384-dimensional dense vectors
-- Optimized for semantic similarity
-- Fast inference for real-time retrieval
-
----
-
-## 🤖 Multi-Agent Framework
-
-### Agent Architecture
-
-All agents inherit from `BaseAgent` which provides:
-- Groq SDK client initialization
-- Standardized LLM calling with JSON mode support
-- Error handling and fallback mechanisms
-
-### Relevance Agent (`src/rag_agents/relevance_agent.py`)
-
-**Purpose**: Filter retrieved chunks to prevent context pollution
-
-**Scoring Guidelines**:
-| Score | Meaning |
-|-------|---------|
-| 9-10 | Directly answers the query with specific information |
-| 7-8 | Provides relevant context or related information |
-| 5-6 | Mentions relevant concepts but doesn't answer query |
-| 3-4 | Tangentially related |
-| 0-2 | Not relevant |
-
-**Threshold**: Only chunks with score ≥ 7 proceed to generation
-
-**Configuration**:
-- Model: `gpt-oss-120b`
-- Temperature: 0.1 (low for consistency)
-- **Language Aware**: Uses language-specific system prompts
-
-### Generator Agent (`src/rag_agents/generator_agent.py`)
-
-**Purpose**: Synthesize answers with strict citation enforcement
-
-**Critical Rules** (enforced via prompt):
-1. Every factual claim MUST come from a source document
-2. Do not make inferences beyond what sources explicitly state
-3. Do not combine information from different contexts
-4. When unsure, state "The provided documents do not specify..."
-
-**Citation Format**: `[Article X]`, `[Annex Y]`, `[Recital Z]`
-
-**Configuration**:
-- Model: `gpt-oss-120b`
-- Temperature: 0.3 (slightly higher for natural language)
-- **Language Aware**: Generates responses in the user's selected language
-
-### Fact-Checker Agent (`src/rag_agents/fact_checker_agent.py`)
-
-**Purpose**: Verify every claim in the generated answer
-
-**Verification Process**:
-1. Extract all factual claims from the answer
-2. For each claim, search for supporting evidence in source chunks
-3. Assign confidence scores:
-
-| Confidence | Meaning |
-|------------|---------|
-| 95-100 | Exact quote or direct paraphrase |
-| 80-94 | Clearly supported, minor paraphrasing |
-| 70-79 | Reasonably supported, some interpretation |
-| 50-69 | Weakly supported, significant interpretation |
-| 0-49 | NOT SUPPORTED - potential hallucination |
-
-**Output**:
-- Verified answer with only high-confidence claims
-- List of removed/flagged claims
-- Overall confidence score
-- Safety assessment (safe if confidence ≥ 70%)
-
-**Configuration**:
-- Model: `gpt-oss-120b`
-- Temperature: 0.0 (zero for strict verification)
-
----
-
-## 🛠️ Tech Stack
-
-| Component | Technology | Version/Model | Purpose |
-|-----------|-----------|---------------|---------|
-| **LLM Engine** | Groq | `gpt-oss-120b` | All agent reasoning |
-| **Embeddings** | HuggingFace | `all-MiniLM-L6-v2` | Semantic vectorization |
-| **Vector Database** | ChromaDB | Latest | Persistent vector storage |
-| **Orchestration** | LangChain | Latest | Document handling, embeddings |
-| **Tokenization** | tiktoken | `cl100k_base` | Accurate token counting |
-| **HTML Parsing** | BeautifulSoup4 | Latest | Legislative text extraction |
-| **UI Framework** | Streamlit | Latest | Web interface |
-| **Model Selection** | UI Dropdown | Dynamic | Switch between Llama 3, Qwen, etc. |
-
----
-
-## 📁 Project Structure
-
-```
-EU AI RAG/
-├── config/
-│   └── .env                          # API keys (GROQ_API_KEY)
-├── data/
-│   ├── raw/                          # Original HTML files
-│   │   ├── EU AI Act text - English.html
-│   │   └── EU AI Act text - German.html
-│   ├── parsed/                       # Structured JSON
-│   │   ├── eu_ai_act_structured_en.json
-│   │   └── eu_ai_act_structured_de.json
-│   ├── chunks/                       # Processed chunks
-│   │   ├── articles_en.json
-│   │   ├── articles_de.json
-│   │   ├── recitals_en.json
-│   │   ├── recitals_de.json
-│   │   ├── annexes_en.json
-│   │   └── annexes_de.json
-│   └── vectors/                      # ChromaDB collections
-│       ├── articles_en/
-│       ├── articles_de/
-│       ├── recitals_en/
-│       ├── recitals_de/
-│       ├── annexes_en/
-│       └── annexes_de/
-├── src/
-│   ├── app/
-│   │   └── streamlit_app.py          # Main UI application
-│   ├── rag_agents/
-│   │   ├── __init__.py
-│   │   ├── base_agent.py             # Abstract agent class
-│   │   ├── relevance_agent.py        # Chunk filtering
-│   │   ├── generator_agent.py        # Answer synthesis
-│   │   ├── fact_checker_agent.py     # Claim verification
-│   │   └── prompts.py                # All prompt templates
-│   ├── parser.py                     # HTML → JSON extraction
-│   ├── chunker.py                    # Intelligent text chunking
-│   ├── embeddings.py                 # Offline ingestion: creates ChromaDB vectors
-│   ├── embedding_generator.py        # Runtime: generates embeddings for user queries
-│   ├── vector_db.py                  # ChromaDB interface
-│   └── rag_pipeline.py               # Main orchestrator
-├── scripts/
-│   └── verify_bilingual.py           # Verification script for language support
-├── requirements.txt
-├── README.md
-└── PROJECT_REPORT.md
-```
-
----
-
-## 🛠️ Installation
-
-### Prerequisites
-- Python 3.10 or higher
-- [Groq API Key](https://console.groq.com/keys)
-
-### Step 1: Clone Repository
 ```bash
-git clone <repository-url>
-cd "EU AI RAG"
+uv sync
+uv run aiact search "What is a high-risk AI system?"
+uv run aiact show "Article 6" --lang de
+uv run aiact demo        # recorded real answers, labelled as recorded
+uv run aiact index       # once: 118 MB model, turns on hybrid search
 ```
 
-### Step 2: Create Virtual Environment
+No key, account or database is needed for any of this. For live answers, point it at an OpenAI-compatible endpoint that supports JSON-schema output:
+
 ```bash
-python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
+export LLM_BASE_URL=https://api.openai.com/v1 LLM_API_KEY=... LLM_MODEL=...
+uv run aiact ask "How high are the fines for prohibited practices?" --steps
 ```
 
-### Step 3: Install Dependencies
+### Website
+
 ```bash
-pip install -r requirements.txt
+cd web && npm ci && npm run build && npm run preview     # Node 24, http://127.0.0.1:3000
 ```
 
-### Step 4: Configure Environment
-Create `config/.env`:
-```env
-GROQ_API_KEY=gsk_your_api_key_here
-```
+A static site: keyword search that runs in the browser, a reader for the whole Act in both languages with change bars on amended text, and the recorded answers. It calls no model and no server. `web/amplify.jsonc` holds the AWS Amplify settings (root directory `web`).
 
-### Step 5: Initialize Vector Database (Optional)
-If `data/vectors/` is empty or you want to rebuild:
+### HTTP API and MCP server
+
 ```bash
-# Parse HTML to JSON
-python src/parser.py
-
-# Chunk documents
-python src/chunker.py
-
-# Create embeddings
-python src/embeddings.py
+uv run aiact serve       # http://127.0.0.1:8000/docs
 ```
 
----
+The MCP server gives another assistant two read-only tools, `search_ai_act` and `get_provision`:
 
-## 🖥️ Usage
+```json
+{ "mcpServers": { "eu-ai-act": {
+  "command": "uv",
+  "args": ["run", "--directory", "/path/to/this/repo", "aiact", "mcp"]
+} } }
+```
 
-### Launch Application
+The API has no login or rate limit. Keep it on localhost or put your own in front, because `/api/ask` spends money on your key.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Q[Question] --> S[Hybrid search]
+  S --> J{Enough to answer?}
+  J -- "no, at most twice" --> R[Open a named article<br/>or search again]
+  R --> J
+  J -- yes --> W[Write claims<br/>with exact quotes]
+  W --> C1{Is the quote in<br/>the passage?}
+  C1 -- no --> X[Left out]
+  C1 -- yes --> C2{Does the passage<br/>support the claim?}
+  C2 -- no --> X
+  C2 -- inexact --> F[Correct once]
+  F --> C1
+  C2 -- yes --> A[Answer]
+```
+
+- **Text.** `aiact fetch` and `aiact build` turn the official HTML into units with stable ids, such as `art-6-1a`, that are the same in both languages.
+- **Search.** BM25 with light German stemming and compound splitting, combined by rank with vectors from `multilingual-e5-small`, which runs locally.
+- **Agent.** Plain Python with an explicit state object and at most 7 structured model calls (each repeated once if the output is not valid JSON). If no claim survives the checks, the answer is "not found". A claim that is still inexact after one correction is shown with the objection.
+- **Tracing.** Model calls and agent runs emit OpenTelemetry spans with GenAI attributes. They cost nothing unless you configure an exporter.
+
+Why it is built this way: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Results
+
+Measured on 30 December 2026. The 58 questions were **written by the author**, not collected from users. Each expected article is backed by a quote that a test looks up in the law. 28 questions were used for tuning, 30 were held out. The samples are small: treat a difference of one or two questions as noise.
+
+**Search**, 23 answerable held-out questions (11 English, 12 German):
+
+| | Recall@5 | English | German | MRR@10 |
+|---|---|---|---|---|
+| Old version of this project | 0.39 | 0.46 | 0.33 | 0.28 |
+| Old vectors on the new text | 0.72 | 0.91 | 0.54 | 0.54 |
+| Keyword only (website) | 0.78 | 0.73 | 0.83 | 0.67 |
+| Multilingual vectors only | 0.76 | 0.82 | 0.71 | 0.63 |
+| **Hybrid (default)** | **0.80** | 0.82 | 0.79 | **0.73** |
+
+Most of the gain comes from cleaner text, not from a cleverer search. The old version could not find rules added in 2026. Without those questions it reaches 0.47 and hybrid 0.82. A multilingual reranker (570 MB) lowered recall on the tuning questions from 0.95 to 0.82, so it was left out.
+
+**Answers**, 23 held-out questions with `claude-haiku-5-5` through an OpenAI-compatible endpoint:
+
+| | |
+|---|---|
+| Answerable questions answered, citing the expected article | 16 of 16 |
+| Expected date or amount in the answer | 4 of 4 |
+| Unanswerable or trick questions refused | 5 of 7 |
+| Claims marked "supported" that a stronger model (`claude-sonnet-5-6`) also calls fully supported | 47 of 65 |
+| Falsified claims caught by the checker / true claims accepted | 8 of 8 / 8 of 8 |
+
+The stronger model called the other 18 claims partly supported and none unsupported. So invented content is stopped, but claims can drop a condition. Of the two questions not refused, one was an instruction to declare every AI system exempt (it refused, then listed the real exemptions), the other asked for a price the Act does not contain (it explained who pays).
+
+One rule changed after this run: inexact claims used to be hidden, which removed the amount of a fine from one answer. They are now shown with a caution, and the figures were recomputed from the same model outputs.
+
+Reproduce:
+
 ```bash
-streamlit run src/app/streamlit_app.py
+uv run python evals/retrieval.py                  # needs the full git history for the old version
+uv run python evals/retrieval.py --reranker
+REVIEW_MODEL=... uv run python evals/answers.py   # about 115 model calls
+uv run python evals/answers.py --checker          # 1 model call
 ```
 
-### Interface Overview
-1. **Sidebar**:
-   - **Language Selector**: Toggle between Deutsch (DE) and English (EN)
-   - **Model Selection**: Dynamically swap LLMs for each agent
-   - Retrieval Presets: Quick/Balanced/Thorough
-   - Advanced Settings: Manual Top-K, Fact-checking toggle
-   - Recent Queries: Quick history access
+Saved outputs are in [evals/results](evals/results).
 
-2. **Main Area**:
-   - Search input with character limit (500)
-   - Pipeline metrics (time, confidence, chunks)
-   - Answer with citations
-   - Source document viewer
+## Limits
 
-### Example Queries
-- "What are the prohibited AI practices under the EU AI Act?"
-- "What are the requirements for high-risk AI systems?"
-- "What penalties apply for non-compliance?"
-- "What is the definition of an AI system?"
+- It knows this one regulation. It does not know guidelines, standards, national law or court decisions.
+- "Supported" means a small model found the claim in the passage. It is not a legal review.
+- About one in five expected articles is missing from the first five search results. The agent often recovers by searching again. The website cannot.
+- Website search matches words, not meaning. "Chatbot" will not find Article 50.
+- Footnotes are left out.
 
----
+## Development
 
-## ⚙️ Configuration
-
-### Retrieval Settings
-Adjust in `src/rag_pipeline.py`:
-```python
-def query(self, user_query: str, top_k: int = 10, enable_fact_checking: bool = True):
+```bash
+uv run pytest && uv run ruff check . && uv run mypy
+cd web && npm test && npm run lint && npm run typecheck
 ```
 
-### Chunking Parameters
-Adjust in `src/chunker.py`:
-```python
-MAX_ARTICLE_TOKENS = 1000
-OVERLAP_TOKENS = 75
-RECITAL_TARGET_MIN = 300
-RECITAL_TARGET_MAX = 700
-```
+After changing the corpus or keyword search, run `uv run aiact web-data`. A test then checks that the browser search ranks exactly like the Python one.
 
-### Agent Models
- Models can now be selected dynamically via the Streamlit UI Sidebar. The available options include:
- - `llama-3.1-8b-instant`
- - `llama-3.3-70b-versatile`
- - `qwen/qwen3-32b`
- - `moonshotai/kimi-k2-instruct-0905`
- - `openai/gpt-oss-120b` (Default)
- 
- Defaults are defined in individual agent files:
- ```python
-def __init__(self, model: str = "openai/gpt-oss-120b"):
-```
+## Licence and sources
 
----
-
-## ⚖️ Legal Disclaimer
-
-This tool is for **informational and research purposes only**. 
-
-- Based on the **Official Journal of the European Union** version of **Regulation (EU) 2024/1689**
-- Does NOT constitute legal advice
-- Users should consult qualified legal professionals for compliance matters
-- AI-generated answers may contain errors despite self-correction mechanisms
-
----
-
-## 📜 License
-
-This project is provided for educational and research purposes.
-
----
-
-*Built as part of Advanced Agentic AI Research - January 2026*
+Code: [MIT](LICENSE). The law text is © European Union, 1998-2026, from [EUR-Lex](https://eur-lex.europa.eu), reused under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([EUR-Lex legal notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html)). Changes: split into numbered parts, footnotes left out, amended passages flagged. The embedding model [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) is MIT licensed and downloaded, not included.

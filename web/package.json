@@ -1,0 +1,33 @@
+{
+  "name": "aiact-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/copy-data.mjs",
+    "dev": "npm run data && next dev",
+    "build": "npm run data && next build",
+    "preview": "node scripts/serve.mjs",
+    "lint": "oxlint --deny-warnings app lib components scripts",
+    "typecheck": "npm run data && next typegen && tsc --noEmit",
+    "test": "npm run data && vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

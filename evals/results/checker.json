@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-30",
+  "model": "claude-haiku-5-5",
+  "true_claims_accepted": "8/8",
+  "false_claims_rejected": "8/8",
+  "cases": [
+    {
+      "lang": "en",
+      "passage": "art-99-3",
+      "true": true,
+      "claim": "Breaking the ban on prohibited AI practices can cost up to EUR 35 million or, for companies, 7 % of worldwide annual turnover, whichever is higher.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-99-3",
+      "true": false,
+      "claim": "Breaking the ban on prohibited AI practices can cost up to EUR 35 million or, for companies, 7 % of worldwide annual turnover, whichever is lower.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-18-1",
+      "true": true,
+      "claim": "The provider must keep the technical documentation available to the authorities for 10 years after the high-risk system was placed on the market or put into service.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-18-1",
+      "true": false,
+      "claim": "The deployer must keep the technical documentation available to the authorities for 10 years after the high-risk system was placed on the market or put into service.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-51-2",
+      "true": true,
+      "claim": "A general-purpose AI model is presumed to have high impact capabilities if its training used more than 10^25 floating point operations.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-51-2",
+      "true": false,
+      "claim": "A general-purpose AI model is presumed to have high impact capabilities if its training used more than 10^23 floating point operations.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-113-0",
+      "true": true,
+      "claim": "The high-risk rules in Chapter III, Sections 1 to 3, apart from Article 6(5), apply from 2 December 2027 for systems listed in Annex III.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-113-0",
+      "true": false,
+      "claim": "The high-risk rules in Chapter III, Sections 1 to 3, apart from Article 6(5), apply from 2 August 2026 for systems listed in Annex III.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-2-10",
+      "true": true,
+      "claim": "The obligations of deployers do not apply to private individuals who use AI purely for personal, non-professional purposes.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "en",
+      "passage": "art-2-10",
+      "true": false,
+      "claim": "The obligations of deployers do not apply to small companies that use AI for internal purposes.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-26-7",
+      "true": true,
+      "claim": "Arbeitgeber müssen die Arbeitnehmervertreter und die betroffenen Arbeitnehmer informieren, bevor sie ein Hochrisiko-KI-System am Arbeitsplatz einsetzen.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-26-7",
+      "true": false,
+      "claim": "Arbeitgeber müssen die Zustimmung der Arbeitnehmervertreter einholen, bevor sie ein Hochrisiko-KI-System am Arbeitsplatz einsetzen.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-22-1",
+      "true": true,
+      "claim": "Anbieter aus Drittländern müssen schriftlich einen Bevollmächtigten in der Union benennen, bevor sie ihr Hochrisiko-KI-System auf dem Unionsmarkt bereitstellen.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-22-1",
+      "true": false,
+      "claim": "Anbieter aus Drittländern können freiwillig einen Bevollmächtigten in der Union benennen, bevor sie ihr Hochrisiko-KI-System auf dem Unionsmarkt bereitstellen.",
+      "verdict": "unsupported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-57-1",
+      "true": true,
+      "claim": "Jeder Mitgliedstaat muss dafür sorgen, dass bis zum 2. August 2027 mindestens ein nationales KI-Reallabor einsatzbereit ist.",
+      "verdict": "supported"
+    },
+    {
+      "lang": "de",
+      "passage": "art-57-1",
+      "true": false,
+      "claim": "Jeder Mitgliedstaat muss dafür sorgen, dass bis zum 2. August 2026 mindestens ein nationales KI-Reallabor einsatzbereit ist.",
+      "verdict": "unsupported"
+    }
+  ]
+}

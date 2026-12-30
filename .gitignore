@@ -1,34 +1,25 @@
-# Data files (uncomment if you want to version control sample data)
-#data/
-#db/
-
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-*.so
+*.py[cod]
+.venv/
+.mypy_cache/
 .pytest_cache/
+.ruff_cache/
+dist/
 
-# Environment variables
+# Downloaded source texts (rebuild with: aiact fetch)
+data/raw/
+
+# Website
+node_modules/
+web/.next/
+web/out/
+web/data/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Local settings
 .env
-.env.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# OS
+.env.*
+!.env.example
 .DS_Store
-Thumbs.db
-
-# Logs
-*.log
-logs/
-
-# Temporary files
-*.tmp
-*.temp
