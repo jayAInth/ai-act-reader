@@ -1,4 +1,4 @@
-# EU AI Act assistant
+# AI Act Reader
 
 Ask about the EU AI Act in English or German and get an answer in which every claim quotes the article, recital or annex it comes from and is checked against it, or a plain "not found".
 
