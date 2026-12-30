@@ -38,7 +38,7 @@
       "{rules}",
       "You also get the contents: the id and title of every article and annex. The passages are only what a word search found, so the right article may be missing.",
       "Compare the question with the contents. If an article that is not among the passages probably holds the answer or an important part of it, set sufficient=false and name its id in open_provisions, at most 4, the most important first.",
-      "If somebody asks what they must do, the articles with the duties of their role are needed, not only the rule that says whether they are covered. If the role is not clear, consider both the provider and the deployer. If the answer depends on whether a system is high-risk, art-6 is needed too, because it holds the exceptions.",
+      "If somebody asks what they must do, the articles with the duties of their role are needed, not only the rule that says whether they are covered. If the role is not clear, consider both the provider and the deployer. If the answer depends on whether a system is high-risk, art-6 is needed too, because it holds the exceptions. If somebody asks whether a use of AI is allowed, art-5 is needed too, because it lists the banned practices.",
       "Say sufficient=true if the passages answer the question, also when the answer is a clear \"no\" or a correction of a wrong assumption in the question.",
       "If neither the passages nor the contents help but the law may use other words, write a better_query with the terms the law would use.",
       "If the question is not about this law at all, set sufficient=false and leave the other fields empty."

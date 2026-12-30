@@ -78,4 +78,6 @@
 
 The public site runs on free plans, which allow few requests a day and a minute. The server therefore has an ordered list of models. When one is full, down, too slow or refuses a text, the next one gets the same request, and a full model is skipped until it says it has room again. If all are full for only a few seconds, the server waits. If they are full for hours, the visitor reads that today's free requests are used up, and the saved examples still work.
 
+The order matters, because the first model that is free answers. Tried on real questions, one small model without a thinking step often said "not found" although the right article was in front of it, and once called a banned practice only high-risk. It is not used here. A strong model chooses the articles and writes, a smaller one checks.
+
 Rejected: a paid plan, because this is a demo without a budget; and a gateway service in between, because the rule is about 60 lines and needs no further account.

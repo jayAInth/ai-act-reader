@@ -113,7 +113,11 @@ describe("the loop", () => {
     expect(found.dropped[0]?.verdict).toBe("unknown_source");
   });
 
-  it("stops after two more searches", async () => {
+  it.each([
+    ["two more searches", "", 2],
+    ["one more search on a service with small requests", "14000", 1],
+  ])("stops after %s and does not ask again when nothing more can be opened", async (_name, size, times) => {
+    vi.stubEnv("LLM_INPUT_CHARS", size);
     const queries = ["sandbox", "notified body", "harmonised standards", "penalties"];
     script((kind, _u, usual) =>
       kind === "judge"
@@ -123,7 +127,7 @@ describe("the loop", () => {
           : usual(),
     );
     await answer({ question: "Tell me about risk" });
-    expect(prompts.filter((p) => p.kind === "judge")).toHaveLength(3);
+    expect(prompts.map((p) => p.kind)).toEqual([...Array<string>(times).fill("judge"), "write"]);
   });
 
   it("keeps the question and the earlier answer inside their tags", async () => {
@@ -195,5 +199,14 @@ describe("a service that refuses long requests", () => {
     expect(read.passages).toBe([...written.matchAll(/<passage /g)].length);
     expect(read.passages).toBeGreaterThan(5);
     expect(claims.length).toBeGreaterThan(0);
+  });
+
+  it("gives most of a small request to the articles the model asked for, also when it names a paragraph", async () => {
+    const nothing = { found: false, claims: [], deciding_facts: [], not_covered: "" };
+    script((kind) => (kind === "judge" ? { ...enough, sufficient: false, open_provisions: ["art-50-1"] } : nothing));
+    vi.stubEnv("LLM_INPUT_CHARS", "9000");
+    await answer({ question: "Is high-risk risk management documentation needed for conformity assessment?" });
+    const ids = [...prompts.find((p) => p.kind === "write")!.user.matchAll(/<passage id="([^"]+)"/g)].map((m) => m[1]!);
+    for (const n of [1, 2, 3, 4, 5]) expect(ids).toContain(`art-50-${n}`);
   });
 });

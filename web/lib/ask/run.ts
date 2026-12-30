@@ -26,6 +26,8 @@ export type State = {
   round: number;
   queries: string[];
   passageIds: string[];
+  /** What the model asked to read. It goes first when a request has no room for everything. */
+  opened: string[];
   steps: string[];
   claims: Claim[];
   /** Positions of the claims under correction, and their new versions. */
@@ -102,6 +104,7 @@ export function begin(input: AskInput, id: string): State {
     round: 0,
     queries: [],
     passageIds: [],
+    opened: [],
     steps: [],
     claims: [],
     inexact: [],
@@ -153,14 +156,20 @@ export async function advance(state: State, tools: Tools): Promise<Answer | unde
   return finished ? answerOf(state) : undefined;
 }
 
+/** A free service with small requests also has few of them per minute. One round of extra reading leaves room for the answer. */
+const extraRounds = () => (inputChars() === Infinity ? limits.extra_rounds : 1);
+
 const PHASES: Record<Phase, (state: State, tools: Tools) => Promise<boolean>> = {
   async judge(state, tools) {
     const { contents } = law(state.language);
     const verdict = await ask("judge", state, `${contents}\n${evidence(state, contents.length)}`, tools);
-    const more = !verdict.sufficient && state.round < limits.extra_rounds && widen(state, verdict);
+    const more = !verdict.sufficient && state.round < extraRounds() && widen(state, verdict);
     if (more) state.round += 1;
-    // Without anything new the writer still gets a chance to answer or to say "not found".
-    else state.phase = "write";
+    // Nothing new, or no round left to ask for more: the writer still gets a chance to answer or to say "not found".
+    if (!more || state.round >= extraRounds()) {
+      if (more) state.steps.push(upcoming(state).label);
+      state.phase = "write";
+    }
     return false;
   },
 
@@ -226,7 +235,7 @@ async function ask<K extends "judge" | "write" | "check" | "correct">(
     user,
     schema: schemas[name],
     jsonSchema: exported[name],
-    // A stronger model for the check is optional: it falls back to LLM_MODEL.
+    // The check can have its own model: a stronger one, or one that is free while the first is busy. Without one it uses LLM_MODEL.
     tier: name === "check" ? "large" : undefined,
     maxTokens: 8_000,
     timeoutMs: 50_000,
@@ -238,12 +247,14 @@ async function ask<K extends "judge" | "write" | "check" | "correct">(
 function widen(state: State, verdict: { open_provisions: string[]; better_query: string }): boolean {
   const before = state.passageIds.length;
   const { data, search } = law(state.language);
-  for (const id of verdict.open_provisions.slice(0, limits.opened_provisions)) {
+  const query = verdict.better_query.trim().slice(0, 300);
+  // Models also name a paragraph, such as art-5-2. The whole article is opened then.
+  for (const id of [...new Set(verdict.open_provisions.map(provisionOf))].slice(0, limits.opened_provisions)) {
     if (Object.hasOwn(data.titles, id)) {
-      add(state, search.bestIn(id, state.question, limits.opened_passages));
+      state.opened.push(id);
+      add(state, search.bestIn(id, `${state.question} ${query}`, limits.opened_passages));
     }
   }
-  const query = verdict.better_query.trim().slice(0, 300);
   if (query && !state.queries.includes(query)) {
     find(state, query);
     state.steps.push(`Searched again for "${query}"`);
@@ -260,7 +271,7 @@ const tagged = (p: Passage, title = "") => `<passage id="${p.id}" citation="${p.
 
 /**
  * Some services refuse long requests. Then only the best passages go along: first the best one of every
- * place that was opened, then the second best of each, and so on, until the request is full.
+ * place, then the second best of each, and so on. Most of the room is for the places the model asked for.
  */
 export function fitting(state: State, room: number): string[] {
   if (room === Infinity) return state.passageIds;
@@ -271,16 +282,21 @@ export function fitting(state: State, room: number): string[] {
     places.set(place, [...(places.get(place) ?? []), id]);
   }
   const kept = new Set<string>();
-  let left = room;
-  for (let turn = 0; [...places.values()].some((ids) => ids.length > turn); turn++) {
-    for (const [place, ids] of places) {
-      const p = byId.get(ids[turn] ?? "");
-      const size = p ? tagged(p, data.titles[place]).length + 1 : Infinity;
-      if (!p || size > left) continue;
-      left -= size;
-      kept.add(p.id);
+  let used = 0;
+  const fill = (from: [string, string[]][], limit: number) => {
+    for (let turn = 0; from.some(([, ids]) => ids.length > turn); turn++) {
+      for (const [place, ids] of from) {
+        const p = byId.get(ids[turn] ?? "");
+        if (!p || kept.has(p.id)) continue;
+        const size = tagged(p, data.titles[place]).length + 1;
+        if (used + size > limit) continue;
+        used += size;
+        kept.add(p.id);
+      }
     }
-  }
+  };
+  fill([...places].filter(([place]) => state.opened.includes(place)), room * 0.7);
+  fill([...places], room);
   return state.passageIds.filter((id) => kept.has(id));
 }
 
