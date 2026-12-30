@@ -5,6 +5,9 @@ import { answers, run } from "@/lib/answers";
 import { longDate } from "@/lib/format";
 import { lawVersion } from "@/lib/version";
 
+/** AWS Amplify answers in-app navigation to ready-made pages with a full page, so the browser reloads and loses unsaved work. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "Answers of the evaluation run" };
 
 export default function Page() {

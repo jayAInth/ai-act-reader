@@ -5,6 +5,9 @@ import retrieval from "@/data/retrieval.json";
 import { examples, run } from "@/lib/answers";
 import { longDate } from "@/lib/format";
 
+/** AWS Amplify answers in-app navigation to ready-made pages with a full page, so the browser reloads and loses unsaved work. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = { title: "How it works" };
 
 const SYSTEMS = [
