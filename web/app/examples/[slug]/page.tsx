@@ -6,8 +6,8 @@ import { longDate } from "@/lib/format";
 import { lawVersion } from "@/lib/version";
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
-export const generateStaticParams = () => examples.answers.map(({ slug }) => ({ slug }));
+// Made on the first visit, like the article pages: ready-made pages lengthen a routing rule that the host limits.
+export const generateStaticParams = () => [];
 
 async function read(params: Props["params"]) {
   const { slug } = await params;

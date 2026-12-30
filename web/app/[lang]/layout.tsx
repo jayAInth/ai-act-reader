@@ -4,7 +4,7 @@ import { Tree } from "@/components/tree";
 import type { Lang } from "@/lib/search";
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
-export const generateStaticParams = () => [{ lang: "en" }, { lang: "de" }];
+export const generateStaticParams = () => [];
 
 export default async function Layout({ children, params }: Props) {
   const { lang } = await params;
