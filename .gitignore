@@ -23,3 +23,11 @@ web/next-env.d.ts
 .env.*
 !.env.example
 .DS_Store
+
+# Browser tests
+web/test-results/
+web/playwright-report/
+.vitest/
+web/AGENTS.md
+
+.amplify/

@@ -1,0 +1,31 @@
+{
+  "note": "Cases for the checks that run in code. Used by tests/test_agent.py and web/lib/ask/checks.test.ts, so that both versions behave the same.",
+  "quotes": [
+    { "lang": "en", "passage": "art-99-3", "quote": "Administrative fines  of up to EUR 35 000 000", "found": true },
+    { "lang": "en", "passage": "art-99-3", "quote": "administrative fines of up to EUR 15 000 000", "found": false },
+    { "lang": "en", "passage": "art-99-3", "quote": "fines", "found": false },
+    { "lang": "en", "passage": "art-3-4", "quote": "\"deployer\" means a natural or legal person", "found": true },
+    { "lang": "en", "passage": "art-3-4", "quote": "‘provider’ means a natural or legal person", "found": false },
+    { "lang": "en", "passage": "art-6-1", "quote": "both of the following conditions are fulfilled: the AI system is intended to be used as a safety component of a product", "found": true },
+    { "lang": "de", "passage": "art-99-3", "quote": "Geldbußen von bis zu 35 000 000 EUR", "found": true },
+    { "lang": "de", "passage": "art-99-3", "quote": "Geldbußen von bis zu 35 000 001 EUR", "found": false }
+  ],
+  "numbers": [
+    { "claim": "Fines reach EUR 35 million or 7 % of turnover.", "source": "fines of up to EUR 35 000 000 or up to 7 % of its total worldwide annual turnover", "missing": [] },
+    { "claim": "Fines reach EUR 40 million.", "source": "fines of up to EUR 35 000 000", "missing": ["40 million"] },
+    { "claim": "Bußgelder bis 7,5 Mio. Euro oder 1,5 %.", "source": "bis zu 7 500 000 EUR oder 1 % des Umsatzes", "missing": ["1,5"] },
+    { "claim": "Under Article 26(5) and Annex III, point 4(a), report within 15 days.", "source": "not later than 15 days after", "missing": [] },
+    { "claim": "Nach Artikel 26 Absatz 6 mindestens 6 Monate aufbewahren.", "source": "mindestens sechs Monate", "missing": [] },
+    { "claim": "Nach Artikel 26 mindestens 12 Monate aufbewahren.", "source": "mindestens sechs Monate", "missing": ["12"] },
+    { "claim": "It applies from 2 December 2027.", "source": "from 2 August 2028", "missing": ["2027"] },
+    { "claim": "Es gilt ab 02.12.2027.", "source": "ab dem 2. Dezember 2027", "missing": [] },
+    { "claim": "The threshold is 10^25 operations.", "source": "greater than 10²⁵.", "missing": [] },
+    { "claim": "The threshold is 10^26 operations.", "source": "greater than 10²⁵.", "missing": ["26"] },
+    { "claim": "A deployer must inform workers.", "source": "Deployers shall inform workers", "missing": [] }
+  ],
+  "opened": [
+    { "lang": "en", "id": "art-26", "query": "What must a company do that uses AI to screen applicants?", "count": 12 },
+    { "lang": "en", "id": "art-3", "query": "Who is a deployer?", "count": 15, "includes": "art-3-4" },
+    { "lang": "de", "id": "art-3", "query": "Wer ist Betreiber?", "count": 15, "includes": "art-3-4" }
+  ]
+}

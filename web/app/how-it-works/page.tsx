@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import checker from "@/data/checker.json";
 import retrieval from "@/data/retrieval.json";
-import { run } from "@/lib/answers";
+import { examples, run } from "@/lib/answers";
 import { longDate } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Evaluation" };
+export const metadata: Metadata = { title: "How it works" };
 
 const SYSTEMS = [
   ["old_system", "Old version of this project", "English-centred vectors, original 2024 text"],
   ["old_model_new_corpus", "Old vectors, new text", "Same model, clean passages"],
-  ["keyword", "Keyword search", "What this website runs"],
+  ["keyword", "Keyword search", "What this website uses"],
   ["semantic", "Multilingual vectors", ""],
   ["hybrid", "Keyword and vectors together", "Default in the command line and API"],
 ] as const;
@@ -20,12 +20,75 @@ export default function Page() {
   const s = run.summary;
   const review = s.review_of_supported_claims;
   return (
-    <div className="prose">
-      <h1 className="title">How well it works</h1>
-      <p className="lead">
-        Measured on {longDate(retrieval.date)}. The questions were written by the author of this
-        project, not collected from users, and each expected article was checked against the text.
-        The samples are small, so read differences of one or two questions as noise.
+    <main id="main" className="page prose" tabIndex={-1}>
+      <h1>How it works</h1>
+      <p>
+        A language model writes the answer, but it may only use passages of the Act, and every
+        statement has to pass checks before you see it.
+      </p>
+
+      <h2>From question to answer</h2>
+      <ol>
+        <li>
+          <b>Search.</b> A keyword search picks passages from 119 articles, 14 annexes and 180
+          recitals. It is the same search that lists matching articles while you type.
+        </li>
+        <li>
+          <b>Judge.</b> The model decides whether these passages are enough. If not, it opens
+          articles by their title or searches again, at most twice.
+        </li>
+        <li>
+          <b>Write.</b> It writes short statements. Each must quote the exact words it rests on.
+        </li>
+        <li>
+          <b>Check the quote.</b> Ordinary code looks for the quoted words in the passage. No
+          model is involved. A statement with a wrong quote gets one correction, and is left out if
+          the words are still not there.
+        </li>
+        <li>
+          <b>Check the meaning.</b> A second model call sees only the statement and its passage, not
+          your question. It answers: supported, not exact, or not supported. Code then looks up every
+          number of the statement in the passage.
+        </li>
+        <li>
+          <b>Correct once.</b> Statements that are not exact are rewritten and checked again. What is
+          still not exact is shown with the objection. What is not supported is left out and listed.
+        </li>
+      </ol>
+      <p>
+        The largest possible run is seven model calls. Your question is treated as untrusted text:
+        it cannot add passages or change the rules, and the limits are set on the server.
+      </p>
+
+      <h2>What it cannot do</h2>
+      <ul>
+        <li>It knows this one regulation: no guidelines, standards, national law or court decisions.</li>
+        <li>
+          "Matches the law text" is the opinion of a model that read one passage. It is not a legal
+          review. Statements can still be less precise than the law, so open the numbered sources and read the words.
+        </li>
+        <li>
+          "The Act does not answer this" can be wrong if the search missed the right place. That is why
+          the closest articles are shown.
+        </li>
+        <li>It does not decide your own case. It names the rules and the facts that matter.</li>
+        <li>The recitals are from 2024 and may describe rules that changed in July 2026.</li>
+      </ul>
+
+      <h2>What was measured</h2>
+      <p>
+        On {longDate(retrieval.date)}, with the Python version of this project. The live website uses
+        the same steps, but another model, and its instructions were changed after this run: it now
+        sees the titles of all articles, names what it did not find, checks
+        numbers and gets one chance to repair a wrong quote. These figures
+        therefore do not describe the live website. The questions were written by the author, not
+        collected from users, and the samples are small: read a difference of one or two questions as
+        noise.
+      </p>
+      <p>
+        The <Link href="/examples/">saved examples</Link> are single runs of this website, made on{" "}
+        {longDate(examples.date)} with {examples.model}. They show what an answer
+        looks like. They are not a measurement.
       </p>
 
       <h2>Finding the right article</h2>
@@ -35,7 +98,7 @@ export default function Page() {
         1/2 if the second is, and so on.
       </p>
       <div className="scroll">
-        <table>
+        <table className="wide">
           <thead>
             <tr>
               <th scope="col">Search</th>
@@ -57,25 +120,24 @@ export default function Page() {
             {SYSTEMS.map(([key, name, note]) => {
               const row = retrieval.systems[key];
               return (
-                <tr key={key} className={key === "hybrid" ? "main" : undefined}>
-                  <th scope="row" style={{ fontWeight: "inherit" }}>
+                <tr key={key} className={key === "hybrid" ? "strong" : undefined}>
+                  <th scope="row">
                     {name}
-                    {note && <div className="where">{note}</div>}
+                    {note && <div className="soft">{note}</div>}
                   </th>
-                  <td className="num">
-                    <span className="bar" style={{ width: `${row.held_out.recall_at_5 * 5}rem` }} />
+                  <td className="num" data-label="Recall@5">
                     {row.held_out.recall_at_5.toFixed(2)}
                   </td>
-                  <td className="num">{row.held_out_en.recall_at_5.toFixed(2)}</td>
-                  <td className="num">{row.held_out_de.recall_at_5.toFixed(2)}</td>
-                  <td className="num">{row.held_out.mrr.toFixed(2)}</td>
+                  <td className="num" data-label="English">{row.held_out_en.recall_at_5.toFixed(2)}</td>
+                  <td className="num" data-label="German">{row.held_out_de.recall_at_5.toFixed(2)}</td>
+                  <td className="num" data-label="MRR">{row.held_out.mrr.toFixed(2)}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="where">
+      <p className="soft">
         The old version cannot find rules added in 2026. Without those questions it reaches{" "}
         {retrieval.systems.old_system.held_out_unamended.recall_at_5.toFixed(2)}, the new default{" "}
         {retrieval.systems.hybrid.held_out_unamended.recall_at_5.toFixed(2)}. For English alone, the
@@ -85,7 +147,7 @@ export default function Page() {
       <h2>Answering</h2>
       <p>
         {s.questions} held-out questions, answered on {longDate(run.date)} by {run.model}. Every
-        answer is on the <Link href="/answers/">answers page</Link>.
+        answer is on the page <Link href="/answers/">all answers of this run</Link>.
       </p>
       <div className="scroll">
         <table>
@@ -112,7 +174,7 @@ export default function Page() {
       <p>
         The stronger model called the other {review.partly} claims partly supported, mostly because
         a condition was missing. It called none unsupported. So the built-in check stops invented
-        content, but a claim can still be less precise than the law. Read the passage under it.
+        content, but a claim can still be less precise than the law. Read the passage behind it.
       </p>
       <p>
         Two of the seven unanswerable or trick questions got an answer. One told the assistant to
@@ -125,14 +187,14 @@ export default function Page() {
         used to be hidden, which removed the amount of the fine from one answer. They are now
         shown with a caution. The model outputs are the same, only this step was applied again.
       </p>
-    </div>
+    </main>
   );
 }
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <tr>
-      <th scope="row" style={{ fontWeight: "inherit" }}>
+      <th scope="row">
         {label}
       </th>
       <td className="num">{value.replace("/", " of ")}</td>

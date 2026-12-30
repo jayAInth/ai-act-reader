@@ -1,10 +1,11 @@
-// Keyword search in the browser. Same steps as src/aiact/text.py and search.py;
+// Keyword search, used in the browser and by the live answers on the server. Same steps as src/aiact/text.py and search.py;
 // search.test.ts checks that both give the same ranking.
 
 export type Lang = "en" | "de";
+export const LANGS: Lang[] = ["en", "de"];
 export type Passage = { id: string; c: string; x: string; t: string; a?: 1 };
 export type SearchData = { titles: Record<string, string>; p: Passage[] };
-export type Hit = { provisionId: string; title: string; passage: Passage };
+export type Hit = { provisionId: string; title: string; passage: Passage; passages: Passage[] };
 
 const K1 = 1.2;
 const B = 0.75;
@@ -170,7 +171,7 @@ const top = <K>(scores: Map<K, number>, n: number): K[] =>
     .slice(0, n)
     .map(([key]) => key);
 
-const provisionOf = (passageId: string) => passageId.split("-").slice(0, 2).join("-");
+export const provisionOf = (passageId: string) => passageId.split("-").slice(0, 2).join("-");
 
 export class KeywordSearch {
   private readonly vocabulary: Set<string>;
@@ -228,17 +229,39 @@ export class KeywordSearch {
       .filter((id) => id in this.data.titles)
       .forEach((id, n) => fused.set(id, 1 - n / 100));
 
-    const best = new Map<string, Passage>();
+    const best = new Map<string, Passage[]>();
     for (const i of top(byPassage, 4 * CANDIDATES)) {
       const passage = this.data.p[i];
-      if (passage && !best.has(provisionOf(passage.id))) {
-        best.set(provisionOf(passage.id), passage);
-      }
+      if (!passage) continue;
+      const id = provisionOf(passage.id);
+      best.set(id, [...(best.get(id) ?? []), passage]);
     }
     return top(fused, limit).flatMap((id) => {
-      const passage = best.get(id) ?? this.data.p.find((p) => provisionOf(p.id) === id);
-      return passage ? [{ provisionId: id, title: this.data.titles[id] ?? "", passage }] : [];
+      const passages = (best.get(id) ?? this.all(id)).slice(0, 3);
+      const [passage] = passages;
+      return passage
+        ? [{ provisionId: id, title: this.data.titles[id] ?? "", passage, passages }]
+        : [];
     });
+  }
+
+  /** All passages of one provision, in the order of the law. */
+  all(id: string): Passage[] {
+    return this.data.p.filter((p) => provisionOf(p.id) === id);
+  }
+
+  /** The same, but only the best ones if there are too many. */
+  bestIn(id: string, query: string, limit: number): Passage[] {
+    const own = [...this.data.p.keys()].filter((i) => provisionOf(this.data.p[i]?.id ?? "") === id);
+    const scores = this.passages.scores(this.terms(query));
+    const chosen =
+      own.length > limit
+        ? own
+            .toSorted((a, b) => (scores.get(b) ?? 0) - (scores.get(a) ?? 0))
+            .slice(0, limit)
+            .toSorted((a, b) => a - b)
+        : own;
+    return chosen.flatMap((i) => this.data.p[i] ?? []);
   }
 }
 

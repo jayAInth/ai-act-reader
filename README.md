@@ -2,7 +2,9 @@
 
 Ask about the EU AI Act in English or German and get an answer in which every claim quotes the article, recital or annex it comes from and is checked against it, or a plain "not found".
 
-![A recorded answer: each claim is followed by the cited passage with the quoted words marked and the result of the check](docs/screenshot.png)
+**Use it: [ai-act-reader-8ij0ig.amplify.app](https://ai-act-reader-8ij0ig.amplify.app)** - no account, a few free questions per day.
+
+![An answer with numbered sources and the panel with the full passage, the quoted words marked](docs/screens/desktop-panel.png)
 
 **Not legal advice.** This is an unofficial tool. Only the Official Journal of the European Union is authentic.
 
@@ -39,10 +41,21 @@ uv run aiact ask "How high are the fines for prohibited practices?" --steps
 ### Website
 
 ```bash
-cd web && npm ci && npm run build && npm run preview     # Node 24, http://127.0.0.1:3000
+cd web && npm ci
+cp .env.example .env.local     # fill in LLM_BASE_URL, LLM_API_KEY, LLM_MODEL
+npm run dev                    # Node 24, http://localhost:3000
 ```
 
-A static site: keyword search that runs in the browser, a reader for the whole Act in both languages with change bars on amended text, and the recorded answers. It calls no model and no server. AWS Amplify builds it from `web/` after each change on the main branch (`npm ci`, `npm run build`, output `out`).
+Without a key the site still works: search while typing, the whole Act in both languages, and saved answers. For a production build on your own machine run `npm run build` and `QUOTA_MEMORY_OK=1 npm start`.
+
+It is a Next.js app: a question field with a thread of answers, and a reader for the whole Act. The pages, among them 628 for the Act, are static files. Only the answers need a server. Questions and answers are kept in the browser of the visitor, not on the server. Hosting needs these settings ([web/.env.example](web/.env.example) explains each):
+
+| Setting | For |
+|---|---|
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | The AI service. `LLM_MODEL_LARGE` can name a stronger model for the check only |
+| `LIVE_SECRET` | Signs the steps of a run and hides visitor addresses |
+| `QUOTA_TABLE` | A DynamoDB table for the daily limits. Without it a public server refuses to answer |
+| `LIMIT_PER_VISITOR`, `LIMIT_PER_DAY` | 10 and 150 questions per day unless set |
 
 ### HTTP API and MCP server
 
@@ -65,14 +78,15 @@ The API has no login or rate limit. Keep it on localhost or put your own in fron
 
 ```mermaid
 flowchart LR
-  Q[Question] --> S[Hybrid search]
+  Q[Question] --> S[Search]
   S --> J{Enough to answer?}
   J -- "no, at most twice" --> R[Open a named article<br/>or search again]
   R --> J
   J -- yes --> W[Write claims<br/>with exact quotes]
   W --> C1{Is the quote in<br/>the passage?}
-  C1 -- no --> X[Left out]
-  C1 -- yes --> C2{Does the passage<br/>support the claim?}
+  C1 -- "no, first time" --> F
+  C1 -- "no, again" --> X[Left out]
+  C1 -- yes --> C2{Does the passage<br/>support the claim,<br/>numbers included?}
   C2 -- no --> X
   C2 -- inexact --> F[Correct once]
   F --> C1
@@ -81,14 +95,16 @@ flowchart LR
 
 - **Text.** `aiact fetch` and `aiact build` turn the official HTML into units with stable ids, such as `art-6-1a`, that are the same in both languages.
 - **Search.** BM25 with light German stemming and compound splitting, combined by rank with vectors from `multilingual-e5-small`, which runs locally.
-- **Agent.** Plain Python with an explicit state object and at most 7 structured model calls (each repeated once if the output is not valid JSON). If no claim survives the checks, the answer is "not found". A claim that is still inexact after one correction is shown with the objection.
+- **Judging.** The judge also sees the titles of all articles, so it can open the right one when the words of the question do not match the words of the law.
+- **Agent.** Plain Python with an explicit state object and at most 7 structured model calls (each repeated once if the output is not valid JSON). If no claim survives the checks, the answer is "not found". A claim that is still inexact after one correction is shown with the objection. A question about somebody's own case ends with the facts that decide it.
+- **Website.** The same loop in TypeScript, with keyword search only. Each request does one step, so progress is real and no request runs long. Between steps the state travels through the browser, signed and counted. Prompts, limits and answer formats are [shared data](src/aiact/data/agent.json), and [shared test cases](tests/fixtures/checks.json) run against both versions.
 - **Tracing.** Model calls and agent runs emit OpenTelemetry spans with GenAI attributes. They cost nothing unless you configure an exporter.
 
 Why it is built this way: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Results
 
-Measured on 30 December 2026. The 58 questions were **written by the author**, not collected from users. Each expected article is backed by a quote that a test looks up in the law. 28 questions were used for tuning, 30 were held out. The samples are small: treat a difference of one or two questions as noise.
+Measured on 30 December 2026 with the Python version. The prompts and checks were improved afterwards (titles for the judge, a number check, one chance to repair a wrong quote, naming what was not found), and this has **not been measured again**. The figures do not describe the live website, which uses another model. The 58 questions were **written by the author**, not collected from users. Each expected article is backed by a quote that a test looks up in the law. 28 questions were used for tuning, 30 were held out. The samples are small: treat a difference of one or two questions as noise.
 
 **Search**, 23 answerable held-out questions (11 English, 12 German):
 
@@ -96,7 +112,7 @@ Measured on 30 December 2026. The 58 questions were **written by the author**, n
 |---|---|---|---|---|
 | Old version of this project | 0.39 | 0.46 | 0.33 | 0.28 |
 | Old vectors on the new text | 0.72 | 0.91 | 0.54 | 0.54 |
-| Keyword only (website) | 0.78 | 0.73 | 0.83 | 0.67 |
+| Keyword only (search on the website) | 0.78 | 0.73 | 0.83 | 0.67 |
 | Multilingual vectors only | 0.76 | 0.82 | 0.71 | 0.63 |
 | **Hybrid (default)** | **0.80** | 0.82 | 0.79 | **0.73** |
 
@@ -125,14 +141,17 @@ REVIEW_MODEL=... uv run python evals/answers.py   # about 115 model calls
 uv run python evals/answers.py --checker          # 1 model call
 ```
 
-Saved outputs are in [evals/results](evals/results).
+Saved outputs are in [evals/results](evals/results). The [examples on the website](evals/results/web_examples.json) are four single runs of the live path, not a measurement. They were made with `claude-sonnet-5-6` on 30 December 2026 and saved as they came.
 
 ## Limits
 
 - It knows this one regulation. It does not know guidelines, standards, national law or court decisions.
 - "Supported" means a small model found the claim in the passage. It is not a legal review.
-- About one in five expected articles is missing from the first five search results. The agent often recovers by searching again. The website cannot.
-- Website search matches words, not meaning. "Chatbot" will not find Article 50.
+- About one in five expected articles is missing from the first five search results. The agent often recovers by opening articles by title or searching again.
+- The list of matching articles on the website matches words, not meaning. "Chatbot" will not find Article 50 there. Asking does.
+- An answer needs about four to seven model calls, one after the other, so the wait depends on the AI service.
+- Asked for something the Act does not contain, such as a price, it may list related rules and say above them what is missing, instead of a plain "does not answer".
+- "The Act does not answer this" can be wrong if the right passage was never read. The closest articles are listed for that reason.
 - Footnotes are left out.
 
 ## Development
@@ -140,9 +159,10 @@ Saved outputs are in [evals/results](evals/results).
 ```bash
 uv run pytest && uv run ruff check . && uv run mypy
 cd web && npm test && npm run lint && npm run typecheck
+npm run build && npx playwright install chromium && npm run test:e2e   # uses a stand-in for the AI service
 ```
 
-After changing the corpus or keyword search, run `uv run aiact web-data`. A test then checks that the browser search ranks exactly like the Python one.
+After changing the corpus, the keyword search or the prompts, run `uv run aiact web-data`. A test then checks that the browser search ranks exactly like the Python one.
 
 ## Licence and sources
 

@@ -1,53 +1,45 @@
-import "@fontsource-variable/public-sans";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/source-serif-4";
 import "./globals.css";
-import type { Metadata } from "next";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Nav } from "@/components/nav";
+import { Shell } from "@/components/sidebar";
+import { AskProvider } from "@/lib/ask/use-ask";
+
+const site = process.env.SITE_URL || "https://ai-act-reader-8ij0ig.amplify.app";
 
 export const metadata: Metadata = {
-  title: { default: "AI Act Reader", template: "%s | AI Act Reader" },
+  metadataBase: new URL(site),
+  title: { default: "AI Act Reader: ask the EU AI Act", template: "%s | AI Act Reader" },
   description:
-    "Search and read the EU AI Act in English and German, as amended in July 2026, and see answers checked against the text.",
+    "Ask the EU AI Act a question in English or German and see the passage behind every statement. Free, no account.",
+  openGraph: { siteName: "AI Act Reader", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#17181b" },
+  ],
+};
+
+// Runs before the first paint, so that a saved theme or sidebar does not flash.
+const EARLY = `try{var d=document.documentElement.dataset,s=localStorage,t=s.getItem("aiact:theme"),b=s.getItem("aiact:sidebar");if(t==="light"||t==="dark")d.theme=t;if(b)d.sidebar=b;if(location.pathname==="/"&&/[?&]t=/.test(location.search))d.thread="1"}catch(e){}`;
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* A fixed text of our own, no visitor input. */}
+        <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <header className="top">
-          <div>
-            <Link href="/" className="brand">
-              AI Act Reader
-            </Link>
-            <Nav />
-          </div>
-        </header>
-        <main id="main" className="page">
-          {children}
-        </main>
-        <footer className="foot">
-          <div>
-            <p>
-              Not legal advice. This is an unofficial tool, not a service of the European Union.
-              Only the Official Journal is authentic.
-            </p>
-            <p>
-              Articles and annexes: consolidated text of 27 July 2026. Recitals: Official Journal,
-              12 July 2024. © European Union, 1998-2026, source:{" "}
-              <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727">
-                EUR-Lex
-              </a>
-              , reused under{" "}
-              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: split
-              into numbered parts, footnotes left out, links and change bars added.
-            </p>
-          </div>
-        </footer>
+        <AskProvider>
+          <Shell>{children}</Shell>
+        </AskProvider>
       </body>
     </html>
   );

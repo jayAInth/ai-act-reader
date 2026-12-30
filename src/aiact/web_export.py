@@ -6,8 +6,12 @@ import json
 from pathlib import Path
 from typing import Any
 
+from pydantic import BaseModel
+
+from .agent import Checks, Corrections, Draft, Judgement
 from .build import ROOT
 from .corpus import LANGS, load
+from .llm import strict_schema
 from .search import searcher
 
 WEB = ROOT / "web"
@@ -42,10 +46,20 @@ def export() -> None:
             "lang": q["lang"],
             "query": q["question"],
             "ids": [
-                [h.provision_id, h.passages[0].id]
+                [h.provision_id, *(p.id for p in h.passages)]
                 for h in searcher(q["lang"]).search(q["question"], 10, "keyword")
             ],
         }
         for q in rows
     ]
     _write(WEB / "lib" / "parity.json", expected)
+    schemas: dict[str, type[BaseModel]] = {
+        "judge": Judgement,
+        "write": Draft,
+        "check": Checks,
+        "correct": Corrections,
+    }
+    _write(
+        WEB / "lib" / "ask" / "schemas.json",
+        {name: strict_schema(model) for name, model in schemas.items()},
+    )

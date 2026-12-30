@@ -1,15 +1,16 @@
-import { Search } from "@/components/search";
-import { Toc } from "@/components/toc";
-import { contents } from "@/lib/law";
+import { Home } from "@/components/home";
+import { examples } from "@/lib/answers";
+import { lawVersion } from "@/lib/version";
 
-export default function Home() {
+export default function Page() {
   return (
-    <>
-      <Search />
-      <section className="browse">
-        <h2>Or open it by chapter</h2>
-        <Toc groups={contents("en")} lang="en" />
-      </section>
-    </>
+    <Home
+      version={lawVersion}
+      examples={examples.answers.map(({ slug, answer }) => ({
+        slug,
+        question: answer.question,
+        language: answer.language,
+      }))}
+    />
   );
 }

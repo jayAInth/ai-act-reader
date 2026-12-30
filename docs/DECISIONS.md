@@ -34,9 +34,11 @@
 
 **Why.** Whether a quote is in the law is a string comparison. It costs nothing and cannot be talked out of its result. Only claims that pass go to a second model call that sees the claim and the passage but not the question or the draft, so it cannot be steered by either.
 
+**Added later.** Code also looks up every number of a claim in its passage, because a wrong date or amount does the most harm. A wrong quote gets one correction, because it is often only a copying slip, and leaving the statement out could hide an exception that matters.
+
 **Rejected.** A confidence percentage from the model, as in the old version. It was a number without a meaning.
 
-**Limit.** A small checker is more generous than a strong one: a stronger model fully agreed with 47 of 65 claims and found a missing condition in most of the rest. Using a stronger model only for checking is the obvious next step.
+**Limit.** A small checker is more generous than a strong one: a stronger model fully agreed with 47 of 65 claims and found a missing condition in most of the rest. The website can use a stronger model only for checking (`LLM_MODEL_LARGE`).
 
 ## 6. Show inexact claims with the objection
 
@@ -44,14 +46,30 @@
 
 **Rejected.** Correcting until the checker is satisfied. It costs more and pushes claims towards copying the law word for word.
 
-## 7. The website searches in the browser, with keywords only
+## 7. The website runs the loop itself, one step per request
 
-**Why.** A public demo without a server has no running cost, no key to protect and sends no questions anywhere. The multilingual model would be a 118 MB download for each visitor, so the site says that it matches words only. The ranking is written twice, in Python and TypeScript, and a test compares both on all 58 questions.
+**Why.** A stranger should get an answer without installing anything. A full answer takes four to seven model calls and can pass a minute, but the host ends a request after 60 seconds and allows no work after the response. So every request does one model call and returns the state, signed, for the next one. This gives real progress, makes Stop and Continue simple and needs no storage. Only the first request counts against the daily limit.
 
-**Rejected.** Compiling the Python to WebAssembly: a large download to avoid fewer than 300 lines. A hosted API: cost and abuse protection for a demo.
+**Cost.** A signed token could be sent again, so follow-up steps are also counted per run, at most ten. The loop exists twice, in Python and TypeScript. Prompts, limits and answer formats are one shared file, the code checks share their test cases, and the search ranking is compared on all 58 questions.
 
-## 8. Treat the question as untrusted
+**Rejected.** Running the Python server beside the website: a second service to host and secure. A job queue: more parts than this needs. An open proxy to the model with the prompts in the browser: anyone could use the key for anything.
+
+## 8. Search while typing stays in the browser
+
+**Why.** It is instant, free and sends nothing, and often it is all that is needed. The server uses the same keyword search on the same data. Vectors would need a 118 MB model per visitor or per server start. The titles of all articles, given to the judge, make up for part of the gap.
+
+**Rejected.** Hybrid search on the server: a slow cold start for a small measured gain.
+
+## 9. Treat the question as untrusted
 
 **Why.** Questions can contain instructions. They cannot close their own tag in the prompt, the model has no tools with side effects, and an answer only reaches the user as claims with real quotes. In the evaluation, an instruction to declare all AI systems exempt was refused.
 
 **Rejected.** A separate injection filter. With nothing to steal and nothing to trigger, it would add false alarms and little safety.
+
+## 10. Look and work like tools people already know
+
+**Why.** An earlier version set each statement beside its source, like a book with margin notes. It was exact and tiring: eight statements became eight blocks. Now the answer is running text with numbered sources, as in search assistants, and the Act has a chapter tree, as in online law readers. Nobody has to learn it. The quote is still one hover or tap away, and "not exact" stands on the sentence itself.
+
+**Cost.** The quote is no longer always in view, so a hasty reader sees it less. The numbers, the cards above the answer and the panel have to make up for that.
+
+**Rejected.** Suggested questions written by the model: they could point to things the Act does not contain. The suggestions follow a fixed pattern with articles from the answer.

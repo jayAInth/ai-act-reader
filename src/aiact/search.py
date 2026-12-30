@@ -111,6 +111,14 @@ class KeywordIndex:
             by_provision[self.provision_ids[i]] += score
         return by_passage, by_provision
 
+    def best_in(self, provision_id: str, query: str, limit: int) -> list[Passage]:
+        """The passages of one provision, in the order of the law. The best ones if too many."""
+        own = [i for i, p in enumerate(self.corpus.passages) if p.provision_id == provision_id]
+        if len(own) > limit:
+            by_passage, _ = self.scores(query)
+            own = sorted(sorted(own, key=lambda i: -by_passage.get(i, 0.0))[:limit])
+        return [self.corpus.passages[i] for i in own]
+
 
 def cache_dir() -> Path:
     default = Path.home() / ".cache" / "aiact"

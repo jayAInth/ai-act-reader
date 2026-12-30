@@ -1,8 +1,11 @@
+import { ArrowLeft, ArrowRight, ChevronRight, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { Toc } from "@/components/toc";
+import { LanguageSwitch } from "@/components/language-switch";
+import { AskAboutArticle, MarkTarget, WayBack } from "@/components/reader-tools";
+import { appliesFrom } from "@/lib/dates";
 import { longDate } from "@/lib/format";
 import {
   LANGS,
@@ -35,13 +38,19 @@ async function read(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, found } = await read(params);
-  const name = nameOf(found, lang);
-  return { title: found.title ? `${name}: ${found.title}` : name };
+  const name = nameOf(found.id, lang);
+  return {
+    title: found.title ? `${name}: ${found.title}` : name,
+    alternates: {
+      canonical: `/${lang}/${found.id}/`,
+      languages: { en: `/en/${found.id}/`, de: `/de/${found.id}/` },
+    },
+  };
 }
 
 const TEXT = {
-  en: { changed: "Changed by Regulation (EU) 2026/1744", deleted: "Deleted in 2026", previous: "Previous", next: "Next", contents: "Contents", source: "Source: EUR-Lex, text of" },
-  de: { changed: "Geändert durch die Verordnung (EU) 2026/1744", deleted: "2026 gestrichen", previous: "Zurück", next: "Weiter", contents: "Inhalt", source: "Quelle: EUR-Lex, Fassung vom" },
+  en: { overview: "The Act", changed: "Changed in July 2026: changed parts have a bar", deleted: "Deleted in 2026", previous: "Previous", next: "Next", source: "Source: EUR-Lex, text of", pages: "Previous and next" },
+  de: { overview: "Die Verordnung", changed: "Im Juli 2026 geändert: geänderte Teile haben einen Balken", deleted: "2026 gestrichen", previous: "Zurück", next: "Weiter", source: "Quelle: EUR-Lex, Fassung vom", pages: "Zurück und weiter" },
 };
 
 export default async function Page({ params }: Props) {
@@ -52,69 +61,82 @@ export default async function Page({ params }: Props) {
   const source = sourceLink(found, lang);
   const text = TEXT[lang];
   const date = longDate(source.date, lang === "de" ? "de-DE" : "en-GB");
-  const groups = contents(lang);
-  const toc = <Toc groups={groups} lang={lang} current={found.id} />;
-  const chapter = groups.find((g) => g.items.some((x) => x.id === found.id))?.label;
+  const chapter = contents(lang).find((g) => g.items.some((x) => x.id === found.id));
+  const section = found.section.split(": ")[1];
+  const from = appliesFrom(found, lang);
+  const name = nameOf(found.id, lang);
 
   return (
-    <div className="reader">
-      <article lang={lang}>
-        <header className="law-head">
-          <p className="crumb">
-            {[chapter, found.section.split(": ")[1]].filter(Boolean).join(" / ")}
-          </p>
-          <h1 className="title">
-            {nameOf(found, lang)}
-            {found.title && (
-              <>
-                <br />
-                {found.title}
-              </>
-            )}
-          </h1>
-          <div className="row">
-            <nav className="toggle" aria-label="Language">
-              {LANGS.map((l) => (
-                <Link
-                  key={l}
-                  href={`/${l}/${found.id}/`}
-                  hrefLang={l}
-                  aria-current={l === lang ? "true" : undefined}
-                >
-                  {{ en: "English", de: "Deutsch" }[l]}
-                </Link>
-              ))}
-            </nav>
-            {found.amended && <p className="legend">{text.changed}</p>}
-          </div>
-        </header>
-        <div className="law">
-          {found.units.map((unit) => (
-            <UnitView key={unit.id} unit={unit} lang={lang} self={found.id} deleted={text.deleted} />
-          ))}
-        </div>
-        <p className="where" style={{ marginTop: "1.5rem" }}>
-          <a href={source.href}>
-            {text.source} {date}
-          </a>
-        </p>
-        <nav className="pager" aria-label="Pages">
-          {previous ? (
-            <Link href={`/${lang}/${previous.id}/`}>
-              {text.previous}: {nameOf(previous, lang)}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link href={`/${lang}/${next.id}/`}>
-              {text.next}: {nameOf(next, lang)}
-            </Link>
+    <main id="main" className="law-page" tabIndex={-1} lang={lang}>
+      <MarkTarget />
+      <WayBack />
+      <div className="crumbs">
+        <nav aria-label="Breadcrumb">
+          <Link href={`/${lang}/`}>{text.overview}</Link>
+          <ChevronRight aria-hidden="true" />
+          <Link href={`/${lang}/#${chapter?.key}`}>
+            {[chapter?.name, chapter?.title].filter(Boolean).join(": ")}
+          </Link>
+          {section && (
+            <span className="section">
+              <ChevronRight aria-hidden="true" />
+              {section}
+            </span>
           )}
         </nav>
-      </article>
-      <aside aria-label={text.contents}>{toc}</aside>
-    </div>
+        <LanguageSwitch lang={lang} path={`${found.id}/`} />
+      </div>
+      <h1>
+        {name}
+        {found.title && <span>{found.title}</span>}
+      </h1>
+      {(from || found.amended) && (
+        <div className="facts">
+          {from && (
+            <p>
+              <Clock aria-hidden="true" />
+              <span>
+                {from} (<Link href={`/${lang}/art-113/`}>{nameOf("art-113", lang)}</Link>)
+              </span>
+            </p>
+          )}
+          {found.amended && <p className="amended">{text.changed}</p>}
+        </div>
+      )}
+      <div className="law">
+        {found.units.map((unit) => (
+          <UnitView key={unit.id} unit={unit} lang={lang} self={found.id} deleted={text.deleted} />
+        ))}
+      </div>
+      <p className="source">
+        <a href={source.href}>
+          {text.source} {date}
+        </a>
+      </p>
+      <nav className="pager" aria-label={text.pages}>
+        {previous ? (
+          <Link href={`/${lang}/${previous.id}/`}>
+            <small>
+              <ArrowLeft aria-hidden="true" /> {text.previous}
+            </small>
+            {nameOf(previous.id, lang)}
+            {previous.title && <span>{previous.title}</span>}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <Link href={`/${lang}/${next.id}/`}>
+            <small>
+              {text.next} <ArrowRight aria-hidden="true" />
+            </small>
+            {nameOf(next.id, lang)}
+            {next.title && <span>{next.title}</span>}
+          </Link>
+        )}
+      </nav>
+      <AskAboutArticle name={name} lang={lang} />
+    </main>
   );
 }
 
@@ -156,9 +178,9 @@ function LineView(props: {
 }) {
   const { line, id, target, lang, self, deleted, marked, under } = props;
   const classes = [
-    "line",
+    "line-text",
     line.marker ? "" : "plain",
-    !line.marker && under ? "under" : "",
+    !line.marker && under ? "under-number" : "",
     line.heading ? "head" : "",
     marked ? "new" : "",
   ];

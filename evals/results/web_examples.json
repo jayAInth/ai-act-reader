@@ -1,0 +1,599 @@
+{
+ "answers": [
+  {
+   "slug": "screening-applicants",
+   "answer": {
+    "question": "We use AI software to rank job applicants. What do we have to do?",
+    "language": "en",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "AI intended for recruiting or selecting people, including filtering job applications and evaluating candidates, is listed as high-risk, so software that ranks applicants generally falls in this category.",
+      "sources": [
+       {
+        "passage_id": "anx-III-4",
+        "provision_id": "anx-III",
+        "citation": "Annex III, point 4",
+        "quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates"
+       },
+       {
+        "passage_id": "art-6-2",
+        "provision_id": "art-6",
+        "citation": "Article 6(2)",
+        "quote": "AI systems referred to in Annex III shall be considered to be high-risk."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text lists AI for recruiting or selecting people, including filtering applications and evaluating candidates, as high-risk, which generally covers software that ranks applicants."
+     },
+     {
+      "text": "A listed system is not high-risk if it poses no significant risk, for example by only doing a narrow procedural or preparatory task. However, it is always high-risk if it profiles people.",
+      "sources": [
+       {
+        "passage_id": "art-6-3",
+        "provision_id": "art-6",
+        "citation": "Article 6(3)",
+        "quote": "an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm"
+       },
+       {
+        "passage_id": "art-6-3",
+        "provision_id": "art-6",
+        "citation": "Article 6(3)",
+        "quote": "an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text says a listed system without significant risk, such as one doing only a narrow procedural or preparatory task, is not high-risk, but one that profiles people always is."
+     },
+     {
+      "text": "For AI systems classed as high-risk under Article 6(2) and Annex III, Chapter III, Sections 1 to 3, except Article 6(5), apply from 2 December 2027, so they do not yet apply.",
+      "sources": [
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Article 113",
+        "quote": "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:"
+       },
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Article 113",
+        "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text gives 2 December 2027 for these rules for Article 6(2) and Annex III high-risk systems, with the Article 6(5) exception, and that date is still in the future."
+     },
+     {
+      "text": "Deployers must take suitable measures to use the system according to its instructions, and give human oversight to people with the necessary competence, training, authority and support.",
+      "sources": [
+       {
+        "passage_id": "art-26-1",
+        "provision_id": "art-26",
+        "citation": "Article 26(1)",
+        "quote": "Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use"
+       },
+       {
+        "passage_id": "art-26-2",
+        "provision_id": "art-26",
+        "citation": "Article 26(2)",
+        "quote": "Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority, as well as the necessary support."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires appropriate measures to follow the instructions for use and human oversight by people with the necessary competence, training, authority and support."
+     },
+     {
+      "text": "Deployers must tell people, such as job applicants, that a high-risk system is being used on them when it makes or helps make decisions about them. Employers must also inform workers’ representatives and affected workers before using it at the workplace.",
+      "sources": [
+       {
+        "passage_id": "art-26-11",
+        "provision_id": "art-26",
+        "citation": "Article 26(11)",
+        "quote": "deployers of high-risk AI systems referred to in Annex III that make decisions or assist in making decisions related to natural persons shall inform the natural persons that they are subject to the use"
+       },
+       {
+        "passage_id": "art-26-7",
+        "provision_id": "art-26",
+        "citation": "Article 26(7)",
+        "quote": "deployers who are employers shall inform workers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires telling people when a listed high-risk system makes or helps make decisions about them, and requires employers to inform workers and their representatives before workplace use."
+     },
+     {
+      "text": "Deployers must monitor the system. If they have reason to think that using it as instructed may create a risk, they must promptly inform the provider or distributor and the market surveillance authority, and suspend use. Serious incidents must also be reported.",
+      "sources": [
+       {
+        "passage_id": "art-26-5",
+        "provision_id": "art-26",
+        "citation": "Article 26(5)",
+        "quote": "Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use"
+       },
+       {
+        "passage_id": "art-26-5",
+        "provision_id": "art-26",
+        "citation": "Article 26(5)",
+        "quote": "they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system."
+       },
+       {
+        "passage_id": "art-26-5",
+        "provision_id": "art-26",
+        "citation": "Article 26(5)",
+        "quote": "Where deployers have identified a serious incident, they shall also immediately inform first the provider"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires monitoring, prompt notice and suspension when use as instructed may create a risk, and immediate reporting of serious incidents."
+     },
+     {
+      "text": "Deployers must keep automatic logs under their control for a period suited to the system’s purpose, at least six months, unless other law provides otherwise. Where they control input data, it must be relevant and sufficiently representative.",
+      "sources": [
+       {
+        "passage_id": "art-26-6",
+        "provision_id": "art-26",
+        "citation": "Article 26(6)",
+        "quote": "for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law"
+       },
+       {
+        "passage_id": "art-26-4",
+        "provision_id": "art-26",
+        "citation": "Article 26(4)",
+        "quote": "to the extent the deployer exercises control over the input data, that deployer shall ensure that input data is relevant and sufficiently representative"
+       }
+      ],
+      "verdict": "partly",
+      "reason": "The log period and input data rules match, but the text applies them only to deployers of high-risk AI systems, a limit the claim leaves out."
+     },
+     {
+      "text": "You take on provider obligations if, for a system already marketed or in use, you add your name (contracts may allocate duties otherwise), substantially modify a high-risk system that stays high-risk, or repurpose a non-high-risk system into high-risk.",
+      "sources": [
+       {
+        "passage_id": "art-25-1",
+        "provision_id": "art-25",
+        "citation": "Article 25(1)",
+        "quote": "they put their name or trademark on a high-risk AI system already placed on the market or put into service, without prejudice to contractual arrangements stipulating that the obligations are otherwise allocated"
+       },
+       {
+        "passage_id": "art-25-1",
+        "provision_id": "art-25",
+        "citation": "Article 25(1)",
+        "quote": "they make a substantial modification to a high-risk AI system that has already been placed on the market or has already been put into service"
+       },
+       {
+        "passage_id": "art-25-1",
+        "provision_id": "art-25",
+        "citation": "Article 25(1)",
+        "quote": "they modify the intended purpose of an AI system, including a general-purpose AI system, which has not been classified as high-risk and has already been placed on the market or put into service"
+       }
+      ],
+      "verdict": "partly",
+      "reason": "Adding your name triggers provider duties only for a high-risk AI system, but the claim words this trigger as covering any system already marketed or in use."
+     }
+    ],
+    "dropped": [],
+    "facts": [
+     {
+      "question": "Does the software profile the applicants, for example by assessing their personal traits?",
+      "passage_id": "art-6-3",
+      "provision_id": "art-6",
+      "citation": "Article 6(3)"
+     },
+     {
+      "question": "If it does no profiling, does it only do a narrow or preparatory task without materially influencing who is chosen?",
+      "passage_id": "art-6-3",
+      "provision_id": "art-6",
+      "citation": "Article 6(3)"
+     },
+     {
+      "question": "Did you build it, put your own name on it, substantially modify it, or change what it is meant for?",
+      "passage_id": "art-25-1",
+      "provision_id": "art-25",
+      "citation": "Article 25(1)"
+     }
+    ],
+    "not_covered": "",
+    "steps": [
+     "Searched the Act: 7 places may fit",
+     "Reading 17 passages",
+     "Searched again for \"obligations of deployers of high-risk AI systems: human oversight, input data, inform workers and natural persons subject to the system\"",
+     "Opened more of the Act, reading 60 passages",
+     "Writing the answer",
+     "Checking 8 statements against the law",
+     "Making 3 statements more exact",
+     "Checking again"
+    ],
+    "passages": {
+     "anx-III-4": "4. Employment, workers’ management and access to self-employment:\n(a) AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;\n(b) AI systems intended to be used to make decisions affecting terms of work-related relationships, the promotion or termination of work-related contractual relationships, to allocate tasks based on individual behaviour or personal traits or characteristics or to monitor and evaluate the performance and behaviour of persons in such relationships.",
+     "art-6-2": "2. In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk.",
+     "art-6-3": "3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.\nThe first subparagraph shall apply where any of the following conditions is fulfilled:\n(a) the AI system is intended to perform a narrow procedural task;\n(b) the AI system is intended to improve the result of a previously completed human activity;\n(c) the AI system is intended to detect decision-making patterns or deviations from prior decision-making patterns and is not meant to replace or influence the previously completed human assessment, without proper human review; or\n(d) the AI system is intended to perform a preparatory task to an assessment relevant for the purposes of the use cases listed in Annex III.\nNotwithstanding the first subparagraph, an AI system referred to in Annex III shall always be considered to be high-risk where the AI system performs profiling of natural persons.",
+     "art-113-0": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.\nIt shall apply from 2 August 2026.\nHowever:\n(a) Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026;\n(b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;\n(c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:\n(i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and\n(ii) 2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I;\n(d) Articles 102 to 110 shall apply from 27 July 2026.",
+     "art-26-1": "1. Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems, pursuant to paragraphs 3 and 6.",
+     "art-26-2": "2. Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority, as well as the necessary support.",
+     "art-26-11": "11. Without prejudice to Article 50 of this Regulation, deployers of high-risk AI systems referred to in Annex III that make decisions or assist in making decisions related to natural persons shall inform the natural persons that they are subject to the use of the high-risk AI system. For high-risk AI systems used for law enforcement purposes Article 13 of Directive (EU) 2016/680 shall apply.",
+     "art-26-7": "7. Before putting into service or using a high-risk AI system at the workplace, deployers who are employers shall inform workers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system. This information shall be provided, where applicable, in accordance with the rules and procedures laid down in Union and national law and practice on information of workers and their representatives.",
+     "art-26-5": "5. Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72. Where deployers have reason to consider that the use of the high-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of Article 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system. Where deployers have identified a serious incident, they shall also immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities of that incident. If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis. This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities.\nFor deployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law, the monitoring obligation set out in the first subparagraph shall be deemed to be fulfilled by complying with the rules on internal governance arrangements, processes and mechanisms pursuant to the relevant financial service law.",
+     "art-26-6": "6. Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data.\nDeployers that are financial institutions subject to requirements regarding their internal governance, arrangements or processes under Union financial services law shall maintain the logs as part of the documentation kept pursuant to the relevant Union financial service law.",
+     "art-26-4": "4. Without prejudice to paragraphs 1 and 2, to the extent the deployer exercises control over the input data, that deployer shall ensure that input data is relevant and sufficiently representative in view of the intended purpose of the high-risk AI system.",
+     "art-25-1": "1. Any distributor, importer, deployer or other third-party shall be considered to be a provider of a high-risk AI system for the purposes of this Regulation and shall be subject to the obligations of the provider under Article 16, in any of the following circumstances:\n(a) they put their name or trademark on a high-risk AI system already placed on the market or put into service, without prejudice to contractual arrangements stipulating that the obligations are otherwise allocated;\n(b) they make a substantial modification to a high-risk AI system that has already been placed on the market or has already been put into service in such a way that it remains a high-risk AI system pursuant to Article 6;\n(c) they modify the intended purpose of an AI system, including a general-purpose AI system, which has not been classified as high-risk and has already been placed on the market or put into service in such a way that the AI system concerned becomes a high-risk AI system in accordance with Article 6."
+    },
+    "read": {
+     "passages": 60,
+     "provisions": 13
+    }
+   }
+  },
+  {
+   "slug": "emotionserkennung",
+   "answer": {
+    "question": "Darf mein Arbeitgeber mit KI meine Stimmung in Videocalls auswerten?",
+    "language": "de",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Grundsätzlich nein: Verboten ist, KI-Systeme zu verwenden, um Emotionen eines Menschen am Arbeitsplatz abzuleiten.",
+      "sources": [
+       {
+        "passage_id": "art-5-1-f",
+        "provision_id": "art-5",
+        "citation": "Artikel 5 Absatz 1 Buchstabe f",
+        "quote": "die Verwendung von KI-Systemen zur Ableitung von Emotionen einer natürlichen Person am Arbeitsplatz und in Bildungseinrichtungen"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Der Text verbietet, KI-Systeme am Arbeitsplatz zur Ableitung von Emotionen zu verwenden, und lässt nur Ausnahmen aus medizinischen oder Sicherheitsgründen zu, was zu „grundsätzlich nein“ passt."
+     },
+     {
+      "text": "Eine Ausnahme gilt, wenn das KI-System aus medizinischen Gründen oder aus Sicherheitsgründen eingeführt oder auf den Markt gebracht werden soll.",
+      "sources": [
+       {
+        "passage_id": "art-5-1-f",
+        "provision_id": "art-5",
+        "citation": "Artikel 5 Absatz 1 Buchstabe f",
+        "quote": "es sei denn, die Verwendung des KI-Systems soll aus medizinischen Gründen oder Sicherheitsgründen eingeführt oder auf den Markt gebracht werden"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Genau diese Ausnahme aus medizinischen Gründen oder Sicherheitsgründen steht im Text."
+     },
+     {
+      "text": "Dieses Verbot gilt bereits seit dem 2. Februar 2025.",
+      "sources": [
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Artikel 113",
+        "quote": "Die Kapitel I und II gelten ab dem 2. Februar 2025"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Die Kapitel I und II, zu denen nach dem Zusammenhang auch Artikel 5 gehört, gelten seit dem 2. Februar 2025, und das Verbot nach Buchstabe f fällt nicht unter die später geltenden Ausnahmen."
+     },
+     {
+      "text": "Greift die Ausnahme, muss der Betreiber eines Emotionserkennungssystems, also wer es in eigener Verantwortung beruflich verwendet, die betroffenen Personen über dessen Betrieb informieren und Datenschutzrecht einhalten.",
+      "sources": [
+       {
+        "passage_id": "art-50-3",
+        "provision_id": "art-50",
+        "citation": "Artikel 50 Absatz 3",
+        "quote": "Die Betreiber eines Emotionserkennungssystems oder eines Systems zur biometrischen Kategorisierung informieren die davon betroffenen natürlichen Personen über den Betrieb des Systems"
+       },
+       {
+        "passage_id": "art-3-4",
+        "provision_id": "art-3",
+        "citation": "Artikel 3, Nummer 4",
+        "quote": "die ein KI-System in eigener Verantwortung verwendet"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Der Text verlangt von Betreibern, die Betroffenen zu informieren und das Datenschutzrecht einzuhalten, und die Beschreibung des Betreibers passt zur Definition (die Sonderregel für die Strafverfolgung spielt hier beim Arbeitsplatz keine erkennbare Rolle)."
+     },
+     {
+      "text": "Ist das System ein Hochrisiko-KI-System, müssen Arbeitgeber als Betreiber vor dem Einsatz am Arbeitsplatz die Arbeitnehmervertreter und die betroffenen Arbeitnehmer darüber informieren.",
+      "sources": [
+       {
+        "passage_id": "art-26-7",
+        "provision_id": "art-26",
+        "citation": "Artikel 26 Absatz 7",
+        "quote": "informieren Betreiber, die Arbeitgeber sind, die Arbeitnehmervertreter und die betroffenen Arbeitnehmer darüber, dass sie der Verwendung des Hochrisiko-KI-Systems unterliegen werden"
+       },
+       {
+        "passage_id": "anx-III-1",
+        "provision_id": "anx-III",
+        "citation": "Anhang III, Nummer 1",
+        "quote": "KI-Systeme, die bestimmungsgemäß zur Emotionserkennung verwendet werden sollen."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Der Text verpflichtet Arbeitgeber als Betreiber, vor dem Einsatz eines Hochrisiko-KI-Systems am Arbeitsplatz die Arbeitnehmervertreter und die betroffenen Arbeitnehmer zu informieren."
+     },
+     {
+      "text": "Für Hochrisiko-KI-Systeme nach Anhang III gelten die Abschnitte 1, 2 und 3 von Kapitel III ab dem 2. Dezember 2027, ausgenommen Artikel 6 Absatz 5.",
+      "sources": [
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Artikel 113",
+        "quote": "Kapitel III Abschnitte 1, 2 und 3, mit Ausnahme von Artikel 6 Absatz 5, gelten ab dem:"
+       },
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Artikel 113",
+        "quote": "2. Dezember 2027 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 2 und Anhang III als hochriskant eingestuft sind"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Artikel 113 Buchstabe c sagt genau das: Für Hochrisiko-KI-Systeme nach Artikel 6 Absatz 2 und Anhang III gelten die Abschnitte 1, 2 und 3 von Kapitel III ab dem 2. Dezember 2027, mit Ausnahme von Artikel 6 Absatz 5."
+     },
+     {
+      "text": "Die EU oder die Mitgliedstaaten dürfen Vorschriften beibehalten oder einführen, die Arbeitnehmer beim KI-Einsatz durch Arbeitgeber besser schützen.",
+      "sources": [
+       {
+        "passage_id": "art-2-11",
+        "provision_id": "art-2",
+        "citation": "Artikel 2 Absatz 11",
+        "quote": "die für die Arbeitnehmer im Hinblick auf den Schutz ihrer Rechte bei der Verwendung von KI-Systemen durch die Arbeitgeber vorteilhafter sind"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "Der Text erlaubt der EU und den Mitgliedstaaten ausdrücklich, für Arbeitnehmer vorteilhaftere Vorschriften beizubehalten oder einzuführen."
+     }
+    ],
+    "dropped": [],
+    "facts": [
+     {
+      "question": "Wird die Stimmungsauswertung aus medizinischen Gründen oder aus Sicherheitsgründen eingesetzt, und wenn ja, aus welchen?",
+      "passage_id": "art-5-1-f",
+      "provision_id": "art-5",
+      "citation": "Artikel 5 Absatz 1 Buchstabe f"
+     }
+    ],
+    "not_covered": "",
+    "steps": [
+     "Searched the Act: 7 places may fit",
+     "Reading 19 passages",
+     "Searched again for \"KI-Systeme zur Ableitung von Emotionen einer natürlichen Person am Arbeitsplatz, medizinische Gründe oder Sicherheitsgründe; Emotionserkennungssystem\"",
+     "Opened more of the Act, reading 60 passages",
+     "Writing the answer",
+     "Checking 7 statements against the law",
+     "Making 1 statement more exact",
+     "Checking again"
+    ],
+    "passages": {
+     "art-5-1-f": "(1) Folgende Praktiken im KI-Bereich sind verboten:\nf) das Inverkehrbringen, die Inbetriebnahme für diesen spezifischen Zweck oder die Verwendung von KI-Systemen zur Ableitung von Emotionen einer natürlichen Person am Arbeitsplatz und in Bildungseinrichtungen, es sei denn, die Verwendung des KI-Systems soll aus medizinischen Gründen oder Sicherheitsgründen eingeführt oder auf den Markt gebracht werden;",
+     "art-113-0": "Diese Verordnung tritt am zwanzigsten Tag nach ihrer Veröffentlichung im Amtsblatt der Europäischen Union in Kraft.\nSie gilt ab dem 2. August 2026.\nJedoch:\na) Die Kapitel I und II gelten ab dem 2. Februar 2025, mit Ausnahme von Artikel 5 Absatz 1 Unterabsatz 1 Buchstaben ba und bb und Artikel 5 Absätze 1a und 1b, die ab dem 2. Dezember 2026 gelten;\nb) Kapitel III Abschnitt 4, Kapitel V, Kapitel VII und Kapitel XII sowie Artikel 78 gelten ab dem 2. August 2025, mit Ausnahme des Artikels 101;\nc) Kapitel III Abschnitte 1, 2 und 3, mit Ausnahme von Artikel 6 Absatz 5, gelten ab dem:\ni) 2. Dezember 2027 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 2 und Anhang III als hochriskant eingestuft sind, und\nii) 2. August 2028 in Bezug auf KI-Systeme, die gemäß Artikel 6 Absatz 1 und Anhang I als hochriskant eingestuft sind;\nd) Die Artikel 102 bis 110 gelten ab dem 27. Juli 2026.",
+     "art-50-3": "(3) Die Betreiber eines Emotionserkennungssystems oder eines Systems zur biometrischen Kategorisierung informieren die davon betroffenen natürlichen Personen über den Betrieb des Systems und verarbeiten personenbezogene Daten gemäß den Verordnungen (EU) 2016/679 und (EU) 2018/1725 und der Richtlinie (EU) 2016/680. Diese Pflicht gilt nicht für gesetzlich zur Aufdeckung, Verhütung oder Ermittlung von Straftaten zugelassene KI-Systeme, die zur biometrischen Kategorisierung und Emotionserkennung im Einklang mit dem Unionsrecht verwendet werden, sofern geeignete Schutzvorkehrungen für die Rechte und Freiheiten Dritter bestehen.",
+     "art-3-4": "4. „Betreiber“ eine natürliche oder juristische Person, Behörde, Einrichtung oder sonstige Stelle, die ein KI-System in eigener Verantwortung verwendet, es sei denn, das KI-System wird im Rahmen einer persönlichen und nicht beruflichen Tätigkeit verwendet;",
+     "art-26-7": "(7) Vor der Inbetriebnahme oder Verwendung eines Hochrisiko-KI-Systems am Arbeitsplatz informieren Betreiber, die Arbeitgeber sind, die Arbeitnehmervertreter und die betroffenen Arbeitnehmer darüber, dass sie der Verwendung des Hochrisiko-KI-Systems unterliegen werden. Diese Informationen werden gegebenenfalls im Einklang mit den Vorschriften und Gepflogenheiten auf Unionsebene und nationaler Ebene in Bezug auf die Unterrichtung der Arbeitnehmer und ihrer Vertreter bereitgestellt.",
+     "anx-III-1": "1. Biometrie, soweit ihr Einsatz nach einschlägigem Unionsrecht oder nationalem Recht zugelassen ist:\na) biometrische Fernidentifizierungssysteme.\nDazu gehören nicht KI-Systeme, die bestimmungsgemäß für die biometrische Verifizierung, deren einziger Zweck darin besteht, zu bestätigen, dass eine bestimmte natürliche Person die Person ist, für die sie sich ausgibt, verwendet werden sollen;\nb) KI-Systeme, die bestimmungsgemäß für die biometrische Kategorisierung nach sensiblen oder geschützten Attributen oder Merkmalen auf der Grundlage von Rückschlüssen auf diese Attribute oder Merkmale verwendet werden sollen;\nc) KI-Systeme, die bestimmungsgemäß zur Emotionserkennung verwendet werden sollen.",
+     "art-2-11": "(11) Diese Verordnung hindert die Union oder die Mitgliedstaaten nicht daran, Rechts- oder Verwaltungsvorschriften beizubehalten oder einzuführen, die für die Arbeitnehmer im Hinblick auf den Schutz ihrer Rechte bei der Verwendung von KI-Systemen durch die Arbeitgeber vorteilhafter sind, oder die Anwendung von Kollektivvereinbarungen zu fördern oder zuzulassen, die für die Arbeitnehmer vorteilhafter sind."
+    },
+    "read": {
+     "passages": 60,
+     "provisions": 10
+    }
+   }
+  },
+  {
+   "slug": "price-of-certification",
+   "answer": {
+    "question": "How much does a conformity assessment by a notified body cost?",
+    "language": "en",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Conformity assessment fees must be reduced for SME providers, including start-ups, in proportion to their size, market size and other relevant indicators, taking their specific interests and needs into account.",
+      "sources": [
+       {
+        "passage_id": "art-62-2",
+        "provision_id": "art-62",
+        "citation": "Article 62(2)",
+        "quote": "The specific interests and needs of the SME providers, including start-ups, shall be taken into account when setting the fees for conformity assessment under Article 43, reducing those fees proportionately to their size, market size and other relevant indicators."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text says fees for SME providers, including start-ups, take their interests and needs into account and are reduced in proportion to size, market size and other relevant indicators."
+     },
+     {
+      "text": "Notified bodies must avoid unnecessary burdens for providers, particularly to minimise costs for micro and small enterprises, but must still apply the rigour and level of protection needed for compliance.",
+      "sources": [
+       {
+        "passage_id": "art-34-2",
+        "provision_id": "art-34",
+        "citation": "Article 34(2)",
+        "quote": "in particular in view of minimising administrative burdens and compliance costs for micro- and small enterprises"
+       },
+       {
+        "passage_id": "art-34-2",
+        "provision_id": "art-34",
+        "citation": "Article 34(2)",
+        "quote": "The notified body shall, nevertheless, respect the degree of rigour and the level of protection required for the compliance of the high-risk AI system"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires notified bodies to avoid unnecessary burdens, especially to minimise burdens and compliance costs for micro and small enterprises, while keeping the rigour and protection needed for compliance."
+     },
+     {
+      "text": "For certain high-risk AI systems that the AI Office is responsible for assessing, a provider applying to the Commission for third-party assessment is charged fees and pays the notified body's costs directly to that body.",
+      "sources": [
+       {
+        "passage_id": "art-75-1e",
+        "provision_id": "art-75",
+        "citation": "Article 75(1e)",
+        "quote": "The fees for testing and assessment activities shall be levied on the provider of a high-risk AI system who has applied for a third-party conformity assessment to the Commission."
+       },
+       {
+        "passage_id": "art-75-1e",
+        "provision_id": "art-75",
+        "citation": "Article 75(1e)",
+        "quote": "The provider shall pay the costs related to the services entrusted by the Commission to the notified bodies in accordance with this Article directly to the notified body."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text says a provider who applied to the Commission for third-party assessment is charged the fees and pays the notified body's costs directly to it."
+     }
+    ],
+    "dropped": [],
+    "facts": [],
+    "not_covered": "The passages give no price, price range or fee scale for a conformity assessment by a notified body.",
+    "steps": [
+     "Searched the Act: 7 places may fit",
+     "Reading 19 passages",
+     "Searched again for \"fees for conformity assessment reduced proportionately to size of SME provider\"",
+     "Opened more of the Act, reading 44 passages",
+     "Writing the answer",
+     "Checking 3 statements against the law"
+    ],
+    "passages": {
+     "art-62-2": "2. The specific interests and needs of the SME providers, including start-ups, shall be taken into account when setting the fees for conformity assessment under Article 43, reducing those fees proportionately to their size, market size and other relevant indicators.",
+     "art-34-2": "2. Notified bodies shall avoid unnecessary burdens for providers when performing their activities, and take due account of the size of the provider, the sector in which it operates, its structure and the degree of complexity of the high-risk AI system concerned, in particular in view of minimising administrative burdens and compliance costs for micro- and small enterprises within the meaning of Recommendation 2003/361/EC. The notified body shall, nevertheless, respect the degree of rigour and the level of protection required for the compliance of the high-risk AI system with the requirements of this Regulation.",
+     "art-75-1e": "1e. The AI Office shall be responsible for conformity assessments and tests of AI systems referred to in paragraph 1 of this Article that are classified as high-risk and subject to a third-party conformity assessment pursuant to Article 43 before such AI systems are placed on the market or put into service. Those tests and assessments shall verify that the systems comply with the relevant requirements of this Regulation and may be placed on the market or put into service in the Union in accordance with this Regulation. The Commission shall entrust the performance of those tests or assessments to notified bodies designated in accordance with this Regulation, in which case the notified body shall act on behalf of the Commission. If a notified body to which the Commission has delegated tasks under this paragraph does not perform those tasks adequately, the Commission may withdraw the delegation with immediate effect.\nThe fees for testing and assessment activities shall be levied on the provider of a high-risk AI system who has applied for a third-party conformity assessment to the Commission. The provider shall pay the costs related to the services entrusted by the Commission to the notified bodies in accordance with this Article directly to the notified body."
+    },
+    "read": {
+     "passages": 44,
+     "provisions": 12
+    }
+   }
+  },
+  {
+   "slug": "chatbot-disclosure",
+   "answer": {
+    "question": "Do we have to tell customers that they are talking to a chatbot?",
+    "language": "en",
+    "status": "answered",
+    "claims": [
+     {
+      "text": "Generally, people must be told: providers must design AI systems meant to interact directly with people so that those people are informed they are interacting with an AI system.",
+      "sources": [
+       {
+        "passage_id": "art-50-1",
+        "provision_id": "art-50",
+        "citation": "Article 50(1)",
+        "quote": "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires providers to design and develop such systems so people are informed they are dealing with AI, subject to exceptions."
+     },
+     {
+      "text": "This is not required where the AI is obvious to a reasonably well-informed, observant and careful person, considering the circumstances and context of use.",
+      "sources": [
+       {
+        "passage_id": "art-50-1",
+        "provision_id": "art-50",
+        "citation": "Article 50(1)",
+        "quote": "unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text makes this exception for a reasonably well-informed, observant and careful person, considering the circumstances and context of use."
+     },
+     {
+      "text": "An exception also covers AI systems legally authorised to detect, prevent, investigate or prosecute crimes, with appropriate safeguards, unless the public can use them to report a crime.",
+      "sources": [
+       {
+        "passage_id": "art-50-1",
+        "provision_id": "art-50",
+        "citation": "Article 50(1)",
+        "quote": "This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text excludes legally authorised crime-fighting systems, subject to appropriate safeguards for others' rights, unless the public can use them to report a crime."
+     },
+     {
+      "text": "The information must be clear and distinguishable, given at the latest at the first interaction, and must meet the applicable accessibility requirements.",
+      "sources": [
+       {
+        "passage_id": "art-50-5",
+        "provision_id": "art-50",
+        "citation": "Article 50(5)",
+        "quote": "shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. The information shall conform to the applicable accessibility requirements."
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text requires clear and distinguishable information, at the latest at first interaction or exposure, meeting accessibility requirements."
+     },
+     {
+      "text": "The Act generally applies from 2 August 2026, but some of its provisions apply from other dates, either earlier or later.",
+      "sources": [
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Article 113",
+        "quote": "It shall apply from 2 August 2026."
+       },
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Article 113",
+        "quote": "Chapters I and II shall apply from 2 February 2025"
+       },
+       {
+        "passage_id": "art-113-0",
+        "provision_id": "art-113",
+        "citation": "Article 113",
+        "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text sets 2 August 2026 as the general start date and lists exceptions that begin earlier (such as 2 February 2025) or later (such as 2 December 2027)."
+     },
+     {
+      "text": "This rule does not displace other transparency duties that Union or national law places on deployers of AI systems.",
+      "sources": [
+       {
+        "passage_id": "art-50-6",
+        "provision_id": "art-50",
+        "citation": "Article 50(6)",
+        "quote": "shall be without prejudice to other transparency obligations laid down in Union or national law for deployers of AI systems"
+       }
+      ],
+      "verdict": "supported",
+      "reason": "The text says these rules are without prejudice to other transparency duties for deployers under Union or national law."
+     }
+    ],
+    "dropped": [],
+    "facts": [
+     {
+      "question": "Is your company the provider of the chatbot, or does it only use one supplied by someone else?",
+      "passage_id": "art-50-1",
+      "provision_id": "art-50",
+      "citation": "Article 50(1)"
+     },
+     {
+      "question": "Would it be obvious to a reasonably observant customer, in that setting, that they are talking to AI?",
+      "passage_id": "art-50-1",
+      "provision_id": "art-50",
+      "citation": "Article 50(1)"
+     }
+    ],
+    "not_covered": "",
+    "steps": [
+     "Searched the Act: 3 places may fit",
+     "Reading 3 passages",
+     "Searched again for \"AI systems intended to interact directly with natural persons informed they are interacting with an AI system\"",
+     "Opened more of the Act, reading 25 passages",
+     "Writing the answer",
+     "Checking 6 statements against the law",
+     "Making 1 statement more exact",
+     "Checking again"
+    ],
+    "passages": {
+     "art-50-1": "1. Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use. This obligation shall not apply to AI systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+     "art-50-5": "5. The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. The information shall conform to the applicable accessibility requirements.",
+     "art-113-0": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union.\nIt shall apply from 2 August 2026.\nHowever:\n(a) Chapters I and II shall apply from 2 February 2025, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) which shall apply from 2 December 2026;\n(b) Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;\n(c) Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from:\n(i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III; and\n(ii) 2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I;\n(d) Articles 102 to 110 shall apply from 27 July 2026.",
+     "art-50-6": "6. Paragraphs 1 to 4 shall not affect the requirements and obligations set out in Chapter III, and shall be without prejudice to other transparency obligations laid down in Union or national law for deployers of AI systems."
+    },
+    "read": {
+     "passages": 25,
+     "provisions": 9
+    }
+   }
+  }
+ ],
+ "date": "2026-12-30",
+ "model": "claude-sonnet-5-6"
+}

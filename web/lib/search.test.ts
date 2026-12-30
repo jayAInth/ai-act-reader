@@ -23,7 +23,7 @@ const engines = { en: load("en"), de: load("de") };
 describe("same ranking as the Python search", () => {
   it.each(expected)("$query", ({ lang, query, ids }) => {
     const found = engines[lang as Lang].search(query, 10);
-    expect(found.map((h) => [h.provisionId, h.passage.id])).toEqual(ids);
+    expect(found.map((h) => [h.provisionId, ...h.passages.map((p) => p.id)])).toEqual(ids);
   });
 });
 

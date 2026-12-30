@@ -17,7 +17,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
-from aiact.agent import CHECK, Agent, Answer, Checks
+from aiact.agent import Agent, Answer, Checks, prompt
 from aiact.corpus import load
 from aiact.llm import ChatModel
 from common import HERE, questions, save, stamp
@@ -55,7 +55,10 @@ def review(answer: Answer, reviewer: ChatModel) -> list[dict[str, str]]:
         block(n, c.text, [s.passage_id for s in c.sources], answer.language)
         for n, c in enumerate(supported, start=1)
     ]
-    checks = {c.claim: c for c in reviewer.ask(CHECK, "\n".join(blocks), Checks).checks}
+    checks = {
+        c.claim: c
+        for c in reviewer.ask(prompt("check", answer.language), "\n".join(blocks), Checks).checks
+    }
     return [
         {"verdict": checks[n].verdict, "reason": checks[n].reason}
         if n in checks
@@ -111,7 +114,8 @@ def test_checker(model: ChatModel) -> None:
     """Feed the checker true claims and the same claims with one fact changed."""
     cases = json.loads((HERE / "checker_cases.json").read_text("utf-8"))
     blocks = [block(n, c["claim"], [c["passage"]], c["lang"]) for n, c in enumerate(cases, 1)]
-    checks = {c.claim: c.verdict for c in model.ask(CHECK, "\n".join(blocks), Checks).checks}
+    result = model.ask(prompt("check", "en"), "\n".join(blocks), Checks)
+    checks = {c.claim: c.verdict for c in result.checks}
     for n, case in enumerate(cases, 1):
         case["verdict"] = checks.get(n, "missing")
     true = [c["verdict"] == "supported" for c in cases if c["true"]]
