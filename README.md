@@ -42,7 +42,7 @@ uv run aiact ask "How high are the fines for prohibited practices?" --steps
 cd web && npm ci && npm run build && npm run preview     # Node 24, http://127.0.0.1:3000
 ```
 
-A static site: keyword search that runs in the browser, a reader for the whole Act in both languages with change bars on amended text, and the recorded answers. It calls no model and no server. `web/amplify.jsonc` holds the AWS Amplify settings (root directory `web`).
+A static site: keyword search that runs in the browser, a reader for the whole Act in both languages with change bars on amended text, and the recorded answers. It calls no model and no server. AWS Amplify builds it from `web/` after each change on the main branch (`npm ci`, `npm run build`, output `out`).
 
 ### HTTP API and MCP server
 
