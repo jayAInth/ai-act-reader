@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-12-30",
+  "enacting_terms": {
+    "celex": "02024R1689-20260727",
+    "version_date": "2026-07-27",
+    "what": "Consolidated version of Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744. Articles and annexes come from here.",
+    "eurlex": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727"
+  },
+  "recitals": {
+    "celex": "32024R1689",
+    "version_date": "2024-07-12",
+    "what": "Regulation (EU) 2024/1689 as first published (OJ L, 2024/1689, 12.7.2024). Consolidated versions leave the recitals out, so recitals come from here.",
+    "eurlex": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  },
+  "amending_act": {
+    "celex": "32026R1744",
+    "date": "2026-07-08",
+    "published": "2026-07-24",
+    "eurlex": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+  },
+  "files": {
+    "02024R1689-20260727.en.html": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+    "02024R1689-20260727.de.html": "e7a8a3b90db3ead22ea5c183a6e83a3f2f8783bb6392e7e4504d3759469b3e67",
+    "32024R1689.en.html": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+    "32024R1689.de.html": "126daa7d62d9b0e9f4700d9ba5504b4a59ca9205b8764a1a27e40817d3144b3b"
+  }
+}
