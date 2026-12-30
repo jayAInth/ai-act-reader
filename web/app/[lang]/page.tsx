@@ -5,6 +5,8 @@ import { contents } from "@/lib/contents";
 import type { Lang } from "@/lib/search";
 import { lawVersion } from "@/lib/version";
 
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ lang: string }> };
 const TEXT = {
   en: { title: "The EU AI Act", about: "Regulation (EU) 2024/1689, consolidated text of", changed: "Changed 2026" },

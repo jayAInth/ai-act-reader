@@ -8,7 +8,6 @@ import { AskAboutArticle, MarkTarget, WayBack } from "@/components/reader-tools"
 import { appliesFrom } from "@/lib/dates";
 import { longDate } from "@/lib/format";
 import {
-  LANGS,
   type Line,
   type Unit,
   anchors,
@@ -22,11 +21,9 @@ import { type Lang, references } from "@/lib/search";
 
 type Props = { params: Promise<{ lang: string; id: string }> };
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return LANGS.flatMap((lang) => provisions(lang).map((p) => ({ lang, id: p.id })));
-}
+// Made on the first visit, then cached. Building all 650 or so in advance creates more routing rules than the host accepts.
+export const dynamicParams = true;
+export const generateStaticParams = () => [];
 
 async function read(params: Props["params"]) {
   const { lang, id } = await params;
