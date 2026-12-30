@@ -181,3 +181,19 @@ describe("limits", () => {
     expect(prompts).toHaveLength(calls);
   });
 });
+
+describe("a service that refuses long requests", () => {
+  it("gets the best passages of every place", async () => {
+    await answer();
+    const all = prompts.find((p) => p.kind === "write")!.user;
+    prompts = [];
+    vi.stubEnv("LLM_INPUT_CHARS", "14000");
+    const { claims, read } = await answer();
+    expect(all.length).toBeGreaterThan(14_000);
+    for (const p of prompts) expect(p.user.length, p.kind).toBeLessThanOrEqual(14_600);
+    const written = prompts.find((p) => p.kind === "write")!.user;
+    expect(read.passages).toBe([...written.matchAll(/<passage /g)].length);
+    expect(read.passages).toBeGreaterThan(5);
+    expect(claims.length).toBeGreaterThan(0);
+  });
+});

@@ -2,7 +2,7 @@ import "server-only";
 import type { z } from "zod";
 import setup from "@/data/agent.json";
 import type { Step } from "@/lib/live/route";
-import { askJson } from "@/lib/live/llm";
+import { askJson, inputChars } from "@/lib/live/llm";
 import de from "@/public/data/search-de.json";
 import en from "@/public/data/search-en.json";
 import { KeywordSearch, type Lang, type Passage, type SearchData, provisionOf } from "@/lib/search";
@@ -131,7 +131,7 @@ const provisionsRead = (state: State) => placesRead(state).length;
 /** What the next step will do, in the words shown to the visitor. */
 export function upcoming(state: State): { id: string; label: string } {
   const label = {
-    judge: `${state.round ? "Opened more of the Act, reading" : "Reading"} ${count(state.passageIds.length, "passage")}`,
+    judge: `${state.round ? "Opened more of the Act, reading" : "Reading"} ${count(sent(state, law(state.language).contents.length).length, "passage")}`,
     write: "Writing the answer",
     check: `Checking ${count(state.claims.filter(located).length, "statement")} against the law`,
     correct: `Making ${count(state.inexact.length, "statement")} more exact`,
@@ -156,7 +156,7 @@ export async function advance(state: State, tools: Tools): Promise<Answer | unde
 const PHASES: Record<Phase, (state: State, tools: Tools) => Promise<boolean>> = {
   async judge(state, tools) {
     const { contents } = law(state.language);
-    const verdict = await ask("judge", state, `${contents}\n${evidence(state)}`, tools);
+    const verdict = await ask("judge", state, `${contents}\n${evidence(state, contents.length)}`, tools);
     const more = !verdict.sufficient && state.round < limits.extra_rounds && widen(state, verdict);
     if (more) state.round += 1;
     // Without anything new the writer still gets a chance to answer or to say "not found".
@@ -256,13 +256,43 @@ function passage(state: State, id: string): Passage | undefined {
   return state.passageIds.includes(id) ? law(state.language).byId.get(id) : undefined;
 }
 
-function evidence(state: State): string {
+const tagged = (p: Passage, title = "") => `<passage id="${p.id}" citation="${p.c}">\n${title}\n${fullText(p)}\n</passage>`;
+
+/**
+ * Some services refuse long requests. Then only the best passages go along: first the best one of every
+ * place that was opened, then the second best of each, and so on, until the request is full.
+ */
+export function fitting(state: State, room: number): string[] {
+  if (room === Infinity) return state.passageIds;
+  const { byId, data, search } = law(state.language);
+  const places = new Map<string, string[]>();
+  for (const id of search.ranked(state.passageIds, [state.question, ...state.queries].join(" "))) {
+    const place = provisionOf(id);
+    places.set(place, [...(places.get(place) ?? []), id]);
+  }
+  const kept = new Set<string>();
+  let left = room;
+  for (let turn = 0; [...places.values()].some((ids) => ids.length > turn); turn++) {
+    for (const [place, ids] of places) {
+      const p = byId.get(ids[turn] ?? "");
+      const size = p ? tagged(p, data.titles[place]).length + 1 : Infinity;
+      if (!p || size > left) continue;
+      left -= size;
+      kept.add(p.id);
+    }
+  }
+  return state.passageIds.filter((id) => kept.has(id));
+}
+
+/** The passages that really go to the model. */
+const sent = (state: State, taken = 0) =>
+  fitting(state, Math.max(4_000, inputChars() - taken - state.question.length - (state.previous ? limits.previous_chars : 0)));
+
+function evidence(state: State, taken = 0): string {
   const { data } = law(state.language);
-  const parts = state.passageIds.flatMap((id) => {
+  const parts = sent(state, taken).flatMap((id) => {
     const p = passage(state, id);
-    return p
-      ? [`<passage id="${p.id}" citation="${p.c}">\n${data.titles[provisionOf(p.id)] ?? ""}\n${fullText(p)}\n</passage>`]
-      : [];
+    return p ? [tagged(p, data.titles[provisionOf(p.id)])] : [];
   });
   if (state.previous) {
     const earlier = `${state.previous.question}\n\n${state.previous.answer}`.slice(0, limits.previous_chars);
@@ -301,8 +331,14 @@ function block(state: State, number: number, claim: Claim, reason = ""): string 
 /** A second call sees the claims and their passages, but not the question or the draft. */
 async function check(state: State, claims: Claim[], tools: Tools): Promise<void> {
   const { data } = law(state.language);
-  const blocks = claims.map((claim, n) => block(state, n + 1, claim));
-  const { checks } = await ask("check", state, blocks.join("\n"), tools);
+  const batches: string[] = [];
+  claims.forEach((claim, n) => {
+    const text = block(state, n + 1, claim);
+    const last = batches.at(-1);
+    if (last !== undefined && last.length + text.length < inputChars()) batches[batches.length - 1] = `${last}\n${text}`;
+    else batches.push(text);
+  });
+  const checks = (await Promise.all(batches.map((text) => ask("check", state, text, tools)))).flatMap((r) => r.checks);
   claims.forEach((claim, n) => {
     const found = checks.findLast((c) => c.claim === n + 1);
     // A claim the checker skipped counts as unchecked, so it is not shown.
@@ -337,6 +373,6 @@ function answerOf(state: State): Answer {
         return p ? [[p.id, fullText(p)]] : [];
       }),
     ),
-    read: { passages: state.passageIds.length, provisions: provisionsRead(state) },
+    read: { passages: sent(state).length, provisions: provisionsRead(state) },
   };
 }

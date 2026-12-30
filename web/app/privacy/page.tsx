@@ -17,7 +17,7 @@ export default function Page() {
       <p>
         Your question goes to our server and from there to an AI service, together with passages of
         the Act. With a follow-up question, your last question and its answer are sent too. The AI
-        service processes the text to create the answer. The provider is [Owner: AI provider], and
+        service processes the text to create the answer. The provider is Groq (USA) or, when its free plan is full, OpenRouter (USA), which passes the text on to the company that runs the model, and
         its own terms say how long it may keep requests.
       </p>
       <p>
@@ -39,7 +39,7 @@ export default function Page() {
         computer, use "Clear all" when you are done. There are no cookies and no analytics.
       </p>
       <h2>Contact</h2>
-      <p>[Owner: contact details]</p>
+      <p>Jayanth Balaji Uppu, <a href="mailto:j.uppu@yahoo.com">j.uppu@yahoo.com</a></p>
     </main>
   );
 }

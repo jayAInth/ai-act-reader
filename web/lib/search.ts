@@ -263,6 +263,14 @@ export class KeywordSearch {
         : own;
     return chosen.flatMap((i) => this.data.p[i] ?? []);
   }
+
+  /** The given passages, best match first. */
+  ranked(ids: string[], query: string): string[] {
+    const place = new Map(this.data.p.map((p, i) => [p.id, i]));
+    const scores = this.passages.scores(this.terms(query));
+    const score = (id: string) => scores.get(place.get(id) ?? -1) ?? 0;
+    return ids.toSorted((a, b) => score(b) - score(a));
+  }
 }
 
 /** Cut a text into plain and highlighted parts for a set of search terms. */
